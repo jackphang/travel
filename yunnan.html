@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1220">
+<meta name="description" content="2027春节滇西北大环线29天自驾路书：除夕大理 vs 香格里拉双方案对比，带猫同行，移动端自适应交互版。">
+<title>2027 春节 · 滇西北大环线 29 天双方案路线图</title>
+<style>
+/* ============ 0. 设计变量 ============ */
+:root{
+  --ink:#0B1220; --ink2:#0E1626; --surface:#131E33; --surface2:#182642;
+  --line:rgba(148,163,184,.16); --line2:rgba(148,163,184,.28);
+  --text:#EAF1FF; --muted:#9FB0CC; --dim:#6B7C9C;
+  --red:#F43F2E; --red-t:#FF6B52; --gold:#F5B942; --gold-t:#FFCE6B;
+  --cyan:#38BDF8; --teal:#2DD4BF; --indigo:#6366F1; --purple:#C084FC;
+  --green:#34D399; --orange:#FB923C; --slate:#94A3B8;
+  --ok:#34D399; --warn:#FBBF24; --bad:#FB7185; --info:#38BDF8;
+  --nav:64px; --radius:18px;
+  --serif:"Songti SC","Noto Serif SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --grad-fest:linear-gradient(120deg,#F43F2E,#F5B942);
+  --grad-cool:linear-gradient(120deg,#2DD4BF,#38BDF8,#6366F1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{
+  background:var(--ink); color:var(--text); font-family:var(--sans);
+  font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  scrollbar-width:thin; scrollbar-color:#2DD4BF #0E1626;
+}
+::selection{background:rgba(244,63,46,.45); color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0E1626}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#2DD4BF,#6366F1);border-radius:8px;border:2px solid #0E1626}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#F5B942,#F43F2E)}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+section{scroll-margin-top:calc(var(--nav) + 14px);position:relative}
+.wrap{width:min(1160px,92vw);margin:0 auto;position:relative;z-index:2}
+
+/* ============ 1. 背景层：极光 + 颗粒 ============ */
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(42% 38% at 18% 12%, rgba(99,102,241,.20), transparent 70%),
+    radial-gradient(40% 36% at 85% 20%, rgba(45,212,191,.13), transparent 70%),
+    radial-gradient(46% 42% at 70% 88%, rgba(244,63,46,.10), transparent 70%),
+    radial-gradient(30% 30% at 30% 75%, rgba(192,132,252,.08), transparent 70%);
+  animation:auroraDrift 36s ease-in-out infinite alternate;
+}
+@keyframes auroraDrift{
+  0%{transform:translate(0,0) scale(1)}
+  100%{transform:translate(3%,-2%) scale(1.06)}
+}
+.grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* ============ 2. 顶部导航 ============ */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:80;background:var(--grad-fest);box-shadow:0 0 12px rgba(244,63,46,.7)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:70;height:var(--nav);
+  display:flex;align-items:center;
+  padding:0 max(4vw,env(safe-area-inset-left)) 0 max(4vw,env(safe-area-inset-left));
+  background:rgba(11,18,32,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:background .3s,border-color .3s;
+}
+.nav.scrolled{background:rgba(11,18,32,.86);border-bottom-color:var(--line)}
+.nav-inner{width:min(1240px,100%);margin:0 auto;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{width:34px;height:34px}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.08em;line-height:1.2}
+.brand-sub{font-size:10px;color:var(--gold-t);letter-spacing:.28em;display:block}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{font-size:13.5px;color:var(--muted);padding:8px 12px;border-radius:10px;position:relative;transition:color .2s,background .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-links a[aria-current="true"]{color:var(--gold-t)}
+.nav-links a[aria-current="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--grad-fest)}
+.nav-plan{display:flex;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px;flex-shrink:0}
+.nav-plan button{font-size:12px;padding:5px 12px;border-radius:999px;color:var(--muted);transition:all .25s;white-space:nowrap}
+.nav-plan button[aria-pressed="true"]{background:var(--grad-fest);color:#fff;font-weight:600;box-shadow:0 2px 10px rgba(244,63,46,.45)}
+.burger{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);margin-left:auto;position:relative;flex-shrink:0}
+.burger span{position:absolute;left:11px;right:11px;height:2px;border-radius:2px;background:var(--text);transition:all .3s}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:26px}
+.burger[aria-expanded="true"] span:nth-child(1){top:20px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:20px;transform:rotate(-45deg)}
+.drawer{position:fixed;top:var(--nav);left:0;right:0;z-index:69;background:rgba(14,22,38,.97);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);padding:10px 5vw 18px;display:none;flex-direction:column;gap:2px;
+  transform:translateY(-8px);opacity:0;pointer-events:none;transition:all .28s}
+.drawer.open{transform:translateY(0);opacity:1;pointer-events:auto}
+.drawer a{padding:12px 10px;border-radius:12px;font-size:15px;color:var(--muted);border-bottom:1px dashed rgba(148,163,184,.1)}
+.drawer a:active{background:rgba(255,255,255,.06);color:var(--text)}
+.drawer .nav-plan{margin-top:12px;align-self:flex-start}
+
+/* ============ 3. Hero ============ */
+.hero{min-height:max(660px,100svh);display:flex;flex-direction:column;justify-content:center;
+  padding:calc(var(--nav) + 40px) 0 150px;position:relative;overflow:clip}
+#snow{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-mount{position:absolute;left:0;right:0;bottom:-2px;z-index:0;pointer-events:none}
+.hero-mount svg{width:100%;height:auto}
+.moon{position:absolute;top:12%;right:10%;width:110px;height:110px;border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 38% 35%,#FFF7E0,#F5B942 58%,rgba(245,185,66,0) 72%);
+  box-shadow:0 0 80px 30px rgba(245,185,66,.18);opacity:.9}
+.hero-inner{position:relative;z-index:2;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.34em;color:var(--gold-t);
+  border:1px solid rgba(245,185,66,.35);border-radius:999px;padding:7px 18px;background:rgba(245,185,66,.06)}
+.hero-title-row{display:flex;align-items:center;justify-content:center;gap:22px;margin:26px 0 6px}
+h1{font-family:var(--serif);font-size:clamp(40px,7.2vw,84px);font-weight:900;letter-spacing:.06em;line-height:1.12;
+  background:linear-gradient(180deg,#FFFFFF 30%,#BFD4FF 75%,#8FB0E8);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 60px rgba(99,102,241,.35)}
+.seal{width:64px;height:64px;flex-shrink:0;border-radius:12px;background:linear-gradient(150deg,#E8402F,#B3271B);
+  box-shadow:0 6px 24px rgba(244,63,46,.5),inset 0 0 0 2px rgba(255,255,255,.25);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(6deg);
+  font-family:var(--serif);color:#FFF3E4;line-height:1.15}
+.seal b{font-size:19px;letter-spacing:.1em}
+.seal small{font-size:9px;letter-spacing:.2em;opacity:.85}
+.hero-sub{font-size:clamp(15px,2.4vw,20px);color:var(--muted);letter-spacing:.14em}
+.hero-en{font-size:10.5px;letter-spacing:.42em;color:var(--dim);margin-top:8px;text-transform:uppercase}
+.anchor-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 8px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;padding:7px 14px;border-radius:999px;
+  background:rgba(255,255,255,.045);border:1px solid var(--line);color:var(--text);white-space:nowrap}
+.chip.gold{border-color:rgba(245,185,66,.4);color:var(--gold-t);background:rgba(245,185,66,.07)}
+.chip.red{border-color:rgba(244,63,46,.45);color:var(--red-t);background:rgba(244,63,46,.08)}
+.chip.green{border-color:rgba(52,211,153,.4);color:var(--green);background:rgba(52,211,153,.07)}
+.chip.cyan{border-color:rgba(56,189,248,.4);color:var(--cyan);background:rgba(56,189,248,.07)}
+
+/* 倒计时 */
+.countdown{margin:26px auto 6px;display:inline-flex;flex-direction:column;align-items:center;gap:10px}
+.cd-label{font-size:12.5px;color:var(--muted);letter-spacing:.2em}
+.cd-cells{display:flex;gap:10px}
+.cd-cell{min-width:74px;padding:10px 8px 8px;border-radius:14px;background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid var(--line2);text-align:center}
+.cd-cell b{font-family:var(--serif);font-size:30px;font-weight:800;display:block;line-height:1.1;
+  background:var(--grad-fest);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cd-cell span{font-size:10.5px;color:var(--dim);letter-spacing:.2em}
+.cd-alt{font-family:var(--serif);font-size:22px;color:var(--gold-t)}
+
+/* 方案选择大卡 */
+.plan-switch{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:30px auto 0}
+.plan-opt{position:relative;text-align:left;padding:18px 20px;border-radius:20px;border:1px solid var(--line2);
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden}
+.plan-opt:hover{transform:translateY(-3px)}
+.plan-opt .po-emoji{font-size:26px}
+.plan-opt h3{font-family:var(--serif);font-size:19px;margin:6px 0 2px;letter-spacing:.04em}
+.plan-opt p{font-size:12.5px;color:var(--muted);line-height:1.55}
+.plan-opt .po-alt{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.po-dot{width:8px;height:8px;border-radius:50%}
+.plan-opt .po-now{position:absolute;top:12px;right:12px;font-size:10px;letter-spacing:.15em;color:var(--dim);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
+.plan-opt .po-check{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--grad-fest);
+  display:none;align-items:center;justify-content:center;font-size:13px;color:#fff;box-shadow:0 2px 10px rgba(244,63,46,.5)}
+.plan-opt[aria-pressed="true"]{border-color:rgba(244,63,46,.65);box-shadow:0 0 0 1px rgba(244,63,46,.4),0 12px 40px rgba(244,63,46,.18)}
+.plan-opt[aria-pressed="true"] .po-check{display:flex}
+.plan-opt[aria-pressed="true"] .po-now{display:none}
+.plan-opt[aria-pressed="true"]::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 90% at 20% 0%,rgba(244,63,46,.12),transparent 60%);pointer-events:none}
+
+/* 路线串珠 */
+.route-chain{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:24px auto 0;max-width:900px}
+.rc-stop{display:inline-flex;flex-direction:column;align-items:center;padding:6px 12px;border-radius:12px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:13.5px;font-weight:600;line-height:1.3;transition:all .3s}
+.rc-stop small{font-size:10.5px;color:var(--dim);font-weight:400}
+.rc-stop.fest{border-color:rgba(244,63,46,.55);background:rgba(244,63,46,.1)}
+.rc-stop.fest small{color:var(--red-t)}
+.rc-arrow{color:var(--dim);font-size:12px}
+.hero-cta{display:flex;justify-content:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;font-size:14.5px;font-weight:600;
+  transition:transform .2s,box-shadow .2s,background .2s;border:1px solid var(--line2);min-height:46px}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--grad-fest);border:none;color:#fff;box-shadow:0 8px 28px rgba(244,63,46,.4)}
+.btn-primary:hover{box-shadow:0 12px 36px rgba(244,63,46,.55)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.09)}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font-size:11.5px;letter-spacing:.3em;color:var(--dim);
+  display:flex;flex-direction:column;align-items:center;gap:4px;animation:hintBob 2.4s ease-in-out infinite}
+@keyframes hintBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* ============ 4. 数据带 ============ */
+.stats{padding:34px 0 10px}
+.stats-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.stat{padding:18px 10px 14px;border-radius:16px;text-align:center;background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  border:1px solid var(--line);position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;top:0;left:20%;right:20%;height:2px;border-radius:2px;background:var(--grad-cool);opacity:.7}
+.stat:nth-child(odd)::before{background:var(--grad-fest)}
+.stat b{font-family:var(--serif);font-size:clamp(24px,3vw,34px);font-weight:800;display:block;line-height:1.15}
+.stat b i{font-style:normal;font-size:.55em;color:var(--muted);margin-right:2px}
+.stat span{font-size:11.5px;color:var(--muted);letter-spacing:.1em}
+.nights{margin-top:20px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.nights-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.nights-head h3{font-size:14px;font-family:var(--serif);letter-spacing:.08em}
+.nights-head span{font-size:11.5px;color:var(--dim)}
+.nights-bar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.05)}
+.nb-seg{transition:flex-grow .7s cubic-bezier(.6,0,.2,1);min-width:6px}
+.nights-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px}
+.nl-item{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted)}
+.nl-dot{width:10px;height:10px;border-radius:3px}
+
+/* ============ 5. 通用 Section 头 ============ */
+.sec{padding:76px 0 30px}
+.sec-head{display:flex;align-items:flex-end;gap:18px;margin-bottom:30px}
+.sec-no{font-family:var(--serif);font-size:15px;color:var(--gold-t);border:1px solid rgba(245,185,66,.4);border-radius:10px;
+  width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(245,185,66,.06)}
+.sec-head h2{font-family:var(--serif);font-size:clamp(24px,3.6vw,34px);letter-spacing:.06em;line-height:1.25}
+.sec-head p{font-size:13px;color:var(--muted);margin-top:2px}
+.sec-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent);margin-bottom:14px;min-width:30px}
+.panel{border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.012));overflow:hidden}
+
+/* ============ 6. 路线示意图 ============ */
+#map-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 45% at 20% 30%,rgba(45,212,191,.07),transparent 70%);pointer-events:none}
+.map-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;align-items:start}
+.map-panel{position:relative;background:linear-gradient(170deg,#0D1730,#0B1220 70%)}
+.map-scroll{overflow-x:auto;overscroll-behavior-x:contain}
+.map-scroll svg{width:100%;height:auto;min-width:0}
+.map-hint{display:none;font-size:11px;color:var(--dim);text-align:center;padding:6px 0 10px;letter-spacing:.15em}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.lg-line{display:inline-block;width:26px;height:0;border-top:3px solid var(--cyan);border-radius:2px;vertical-align:middle;margin-right:6px}
+.lg-line.dash{border-top-style:dashed;border-top-color:var(--gold)}
+.cnode{cursor:pointer}
+.cnode .halo{transition:opacity .3s}
+.cnode:hover .halo,.cnode.sel .halo{opacity:.45}
+.cnode .core{transition:r .2s}
+.cnode.sel .pulse{animation:nodePulse 2s ease-out infinite}
+@keyframes nodePulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.1);opacity:0}}
+.cnode .pulse{transform-box:fill-box;transform-origin:center;opacity:0}
+.cnode text{paint-order:stroke;stroke:#0B1220;stroke-width:4px;stroke-linejoin:round}
+.route-out{stroke-dasharray:none}
+.route-flow{stroke-dasharray:5 12;animation:flowDash 1.6s linear infinite}
+@keyframes flowDash{to{stroke-dashoffset:-17}}
+.city-detail{padding:20px;position:sticky;top:calc(var(--nav) + 14px)}
+.cd-top{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.cd-color{width:14px;height:34px;border-radius:6px;flex-shrink:0}
+.city-detail h3{font-family:var(--serif);font-size:22px;letter-spacing:.05em;line-height:1.2}
+.cd-vibe{font-size:12px;color:var(--muted)}
+.cd-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.cd-sec{margin-top:14px}
+.cd-sec h4{font-size:11.5px;letter-spacing:.25em;color:var(--dim);margin-bottom:8px}
+.cd-runs{display:flex;flex-direction:column;gap:6px}
+.cd-run{display:flex;justify-content:space-between;font-size:13px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.cd-run b{color:var(--gold-t);font-weight:600}
+.cd-hl{display:flex;flex-wrap:wrap;gap:7px}
+.cd-hl span{font-size:12px;padding:5px 11px;border-radius:999px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25);color:var(--cyan)}
+.cd-cat{font-size:12.5px;color:var(--muted);padding:10px 12px;border-radius:10px;background:rgba(52,211,153,.06);border:1px dashed rgba(52,211,153,.3)}
+.cd-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn-sm{padding:9px 16px;font-size:12.5px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:rgba(255,255,255,.05);transition:all .2s;font-weight:600}
+.btn-sm:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
+.btn-sm.warm{background:rgba(244,63,46,.14);border-color:rgba(244,63,46,.45);color:var(--red-t)}
+.btn-sm.warm:hover{background:rgba(244,63,46,.24)}
+
+/* ============ 7. 海拔剖面 ============ */
+#alt-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(46% 40% at 80% 20%,rgba(245,185,66,.06),transparent 70%);pointer-events:none}
+.chart-panel{padding:18px 18px 8px}
+.chart-scroll{overflow-x:auto;overscroll-behavior-x:contain;position:relative}
+.chart-inner{position:relative;min-width:0}
+.chart-inner svg{width:100%;height:auto}
+.chart-tip{position:absolute;z-index:5;pointer-events:none;min-width:170px;max-width:230px;padding:10px 13px;border-radius:12px;
+  background:rgba(14,22,38,.96);border:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.5);
+  font-size:12px;line-height:1.55;opacity:0;transition:opacity .15s}
+.chart-tip.show{opacity:1}
+.chart-tip b{font-family:var(--serif);font-size:14px;color:var(--gold-t)}
+.chart-tip .ct-city{color:var(--cyan)}
+.chart-tip .ct-title{color:var(--muted);display:block;margin-top:3px;font-size:11px}
+.chart-legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 4px 10px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:6px}
+.cat-strip{margin-top:16px;padding:16px 20px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025);
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cat-strip .cs-label{font-size:13px;font-weight:700;white-space:nowrap}
+.cs-steps{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cs-step{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid}
+.cs-arrow{color:var(--dim);font-size:11px}
+.cs-note{font-size:12.5px;color:var(--muted);flex:1;min-width:220px}
+
+/* ============ 8. 逐日行程 ============ */
+#itin-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(44% 30% at 50% 0%,rgba(244,63,46,.06),transparent 70%);pointer-events:none}
+.toolbar{position:sticky;top:calc(var(--nav) + 8px);z-index:40;padding:12px 14px;border-radius:16px;
+  background:rgba(14,22,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line2);box-shadow:0 10px 34px rgba(0,0,0,.35);margin-bottom:22px;
+  display:flex;flex-direction:column;gap:10px}
+.tb-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tb-plan{display:flex;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px;flex-shrink:0}
+.tb-plan button{font-size:12px;padding:6px 13px;border-radius:999px;color:var(--muted);transition:all .25s;white-space:nowrap}
+.tb-plan button[aria-pressed="true"]{background:var(--grad-fest);color:#fff;font-weight:600}
+.tb-search{flex:1;min-width:170px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);
+  border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.tb-search input{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:13.5px;font-family:inherit;min-width:0}
+.tb-search input::placeholder{color:var(--dim)}
+.tb-count{font-size:12px;color:var(--dim);white-space:nowrap}
+.tb-chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;flex:1;min-width:0;scrollbar-width:thin}
+.tb-chip{font-size:12.5px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap;transition:all .2s;flex-shrink:0}
+.tb-chip:hover{color:var(--text);border-color:var(--line2)}
+.tb-chip[aria-pressed="true"]{background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.55);color:var(--cyan);font-weight:600}
+.tb-toggle{font-size:12.5px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap;transition:all .2s}
+.tb-toggle[aria-pressed="true"]{background:rgba(244,63,46,.16);border-color:rgba(244,63,46,.55);color:var(--red-t);font-weight:600}
+.tb-toggle.cool[aria-pressed="true"]{background:rgba(45,212,191,.14);border-color:rgba(45,212,191,.5);color:var(--teal)}
+.tb-clear{font-size:12px;color:var(--dim);padding:6px 10px;border-radius:8px;display:none}
+.tb-clear.show{display:inline-block}
+.tb-clear:hover{color:var(--red-t);background:rgba(244,63,46,.1)}
+.day-list{display:flex;flex-direction:column;gap:12px;position:relative}
+.seg-div{display:flex;align-items:center;gap:12px;margin:18px 0 4px;padding:0 4px}
+.seg-dot{width:12px;height:12px;border-radius:4px;flex-shrink:0;box-shadow:0 0 12px currentColor}
+.seg-div h3{font-family:var(--serif);font-size:17.5px;letter-spacing:.06em;white-space:nowrap}
+.seg-div span{font-size:12px;color:var(--dim);white-space:nowrap}
+.seg-div::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.day-card{border-radius:16px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(255,255,255,.04),rgba(255,255,255,.012));
+  overflow:hidden;transition:border-color .25s,box-shadow .25s;scroll-margin-top:calc(var(--nav) + 130px)}
+.day-card:hover{border-color:var(--line2)}
+.day-card.holiday{border-left:3px solid rgba(245,185,66,.55)}
+.day-card.festival{border-left:3px solid var(--red);background:linear-gradient(160deg,rgba(244,63,46,.09),rgba(255,255,255,.015) 55%);
+  box-shadow:0 0 0 1px rgba(244,63,46,.15),0 8px 30px rgba(244,63,46,.08)}
+.day-card.flash{animation:flashCard 1.8s ease-out}
+@keyframes flashCard{0%,40%{box-shadow:0 0 0 2px var(--gold),0 0 40px rgba(245,185,66,.4)}100%{box-shadow:none}}
+.day-head{display:flex;align-items:flex-start;gap:16px;width:100%;text-align:left;padding:16px 18px;min-height:44px}
+.day-num{flex-shrink:0;width:74px;text-align:center;padding-top:2px}
+.day-num b{font-family:var(--serif);font-size:24px;font-weight:800;display:block;line-height:1.1;
+  background:var(--grad-cool);-webkit-background-clip:text;background-clip:text;color:transparent}
+.festival .day-num b{background:var(--grad-fest);-webkit-background-clip:text;background-clip:text}
+.day-num small{font-size:11px;color:var(--dim);display:block;margin-top:2px;white-space:nowrap}
+.day-num .lunar{display:inline-block;font-style:normal;font-size:10.5px;margin-top:4px;padding:2px 8px;border-radius:999px;
+  background:rgba(245,185,66,.12);color:var(--gold-t);border:1px solid rgba(245,185,66,.3);white-space:nowrap}
+.festival .day-num .lunar{background:rgba(244,63,46,.18);color:var(--red-t);border-color:rgba(244,63,46,.45);font-weight:700}
+.day-main{flex:1;min-width:0}
+.day-main h4{font-size:14.5px;font-weight:600;line-height:1.6}
+.day-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dm{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 10px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.dm .cdot{width:7px;height:7px;border-radius:50%}
+.dm.warn{color:var(--warn);border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.08)}
+.dm.free{color:var(--green);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.08)}
+.dm.toll{color:var(--orange);border-color:rgba(251,146,60,.35);background:rgba(251,146,60,.07)}
+.dm.cat{color:var(--gold-t);border-color:rgba(245,185,66,.35);background:rgba(245,185,66,.07)}
+.dm.plateau{color:var(--purple);border-color:rgba(192,132,252,.4);background:rgba(192,132,252,.08)}
+.chev{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  color:var(--dim);font-size:13px;transition:transform .3s,background .2s;margin-top:4px}
+.day-head:hover .chev{background:rgba(255,255,255,.08);color:var(--text)}
+.day-card.open .chev{transform:rotate(180deg)}
+.day-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.6,0,.2,1)}
+.day-card.open .day-detail{grid-template-rows:1fr}
+.dd-inner{overflow:hidden;min-height:0}
+.dd-tip{margin:0 18px 16px 108px;padding:12px 16px;border-radius:12px;font-size:13px;color:var(--muted);line-height:1.8;
+  background:rgba(56,189,248,.05);border:1px dashed rgba(56,189,248,.25)}
+.dd-tip b{color:var(--cyan);font-weight:600}
+.compact .day-head{padding:10px 14px;gap:12px}
+.compact .day-num{width:60px}
+.compact .day-num b{font-size:19px}
+.compact .day-main h4{font-size:13px}
+.compact .dd-tip{margin-left:86px}
+.empty{padding:60px 20px;text-align:center;color:var(--dim)}
+.empty b{display:block;font-size:16px;color:var(--muted);margin-bottom:14px}
+
+/* ============ 9. 双案对比 ============ */
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmp-card{position:relative;padding:26px 24px;border-radius:20px;border:1px solid var(--line2);overflow:hidden;
+  background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015));transition:box-shadow .3s,border-color .3s}
+.cmp-card.p1::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 15% 0%,rgba(244,63,46,.13),transparent 60%);pointer-events:none}
+.cmp-card.p2::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 85% 0%,rgba(245,185,66,.12),transparent 60%);pointer-events:none}
+.cmp-card.selected{border-color:rgba(244,63,46,.6);box-shadow:0 0 0 1px rgba(244,63,46,.35),0 16px 50px rgba(244,63,46,.14)}
+.cmp-ribbon{position:absolute;top:16px;right:-34px;transform:rotate(38deg);background:var(--grad-fest);color:#fff;
+  font-size:11px;font-weight:700;letter-spacing:.15em;padding:5px 40px;display:none;box-shadow:0 4px 14px rgba(244,63,46,.4)}
+.cmp-card.selected .cmp-ribbon{display:block}
+.cmp-card h3{font-family:var(--serif);font-size:21px;letter-spacing:.04em;margin-bottom:4px}
+.cmp-route{font-size:12px;color:var(--muted);line-height:1.7;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin:10px 0 16px}
+.cmp-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.cmp-list li{font-size:13px;line-height:1.7;padding-left:26px;position:relative;color:var(--text)}
+.cmp-list li::before{position:absolute;left:0;top:1px}
+.cmp-list.good li::before{content:"✅";font-size:12px}
+.cmp-list.warn li::before{content:"⚠️";font-size:12px}
+.cmp-list.warn li{color:var(--muted)}
+.cmp-cat{font-size:12.5px;line-height:1.7;padding:11px 14px;border-radius:12px;background:rgba(52,211,153,.06);
+  border:1px dashed rgba(52,211,153,.3);color:var(--muted);margin-bottom:16px}
+.cmp-fit{font-size:12.5px;color:var(--gold-t);margin-bottom:16px}
+.cmp-btn{width:100%;justify-content:center}
+.cmp-card.selected .cmp-btn{background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.45);color:var(--green);box-shadow:none;cursor:default}
+.versus{margin-top:22px}
+.versus-scroll{overflow-x:auto}
+.versus table{width:100%;min-width:660px;border-collapse:collapse;font-size:13px}
+.versus th,.versus td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.65}
+.versus th{font-size:12px;letter-spacing:.15em;color:var(--dim);font-weight:600;background:rgba(255,255,255,.03)}
+.versus th:first-child{width:130px}
+.versus td:first-child{color:var(--muted);font-weight:600;white-space:nowrap}
+.versus tr:last-child td{border-bottom:none}
+.vtone{display:inline-flex;align-items:flex-start;gap:8px}
+.vtone::before{content:"";width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:7px}
+.vtone.g::before{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.vtone.w::before{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+.vtone.b::before{background:var(--bad);box-shadow:0 0 8px var(--bad)}
+.laws{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.law{padding:18px;border-radius:16px;border:1px solid rgba(244,63,46,.3);background:linear-gradient(160deg,rgba(244,63,46,.08),rgba(255,255,255,.015))}
+.law b{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:6px;color:var(--red-t)}
+.law p{font-size:12.5px;color:var(--muted);line-height:1.75}
+
+/* ============ 10. 锦囊 ============ */
+#tips-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(46% 40% at 25% 60%,rgba(52,211,153,.06),transparent 70%);pointer-events:none}
+.tips-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tip-card{padding:20px 18px;border-radius:16px;border:1px solid var(--line);position:relative;overflow:hidden;
+  background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.012));transition:transform .25s,border-color .25s}
+.tip-card:hover{transform:translateY(-4px);border-color:var(--line2)}
+.tip-card .ti{font-size:24px;display:block;margin-bottom:10px}
+.tip-card h3{font-size:15px;font-family:var(--serif);letter-spacing:.05em;margin-bottom:8px}
+.tip-card p{font-size:12.5px;color:var(--muted);line-height:1.8}
+.tip-card p b{color:var(--gold-t);font-weight:600}
+.tip-card::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad-cool);opacity:.55}
+.tip-card:nth-child(3n)::after{background:var(--grad-fest)}
+.tip-card:nth-child(3n+1)::after{background:linear-gradient(90deg,#34D399,#2DD4BF)}
+.tip-live{display:inline-block;margin-top:8px;font-size:11.5px;padding:4px 10px;border-radius:999px;
+  background:rgba(244,63,46,.12);border:1px solid rgba(244,63,46,.4);color:var(--red-t)}
+
+/* ============ 11. 页脚 / 浮动件 ============ */
+footer{margin-top:80px;border-top:1px solid var(--line);padding:40px 0 calc(46px + env(safe-area-inset-bottom));position:relative;z-index:2;
+  background:linear-gradient(180deg,transparent,rgba(14,22,38,.7))}
+.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot-brand{font-family:var(--serif);font-size:19px;letter-spacing:.1em}
+.foot-note{font-size:12px;color:var(--dim);line-height:2;max-width:560px}
+.foot-note b{color:var(--muted)}
+.foot-anchors{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.foot-anchors span{font-size:11.5px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.backtop{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));z-index:60;
+  width:48px;height:48px;border-radius:50%;background:var(--grad-fest);color:#fff;font-size:18px;
+  box-shadow:0 8px 26px rgba(244,63,46,.5);opacity:0;pointer-events:none;transform:translateY(14px);transition:all .3s;
+  display:flex;align-items:center;justify-content:center}
+.backtop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.backtop:hover{transform:translateY(-3px)}
+.toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:90;
+  padding:12px 22px;border-radius:999px;background:rgba(14,22,38,.96);border:1px solid rgba(245,185,66,.5);
+  color:var(--gold-t);font-size:13.5px;box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .3s;
+  max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ 12. 入场动效 ============ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+/* ============ 13. 响应式 ============ */
+@media (max-width:1080px){
+  .tips-grid{grid-template-columns:repeat(2,1fr)}
+  .map-grid{grid-template-columns:1fr}
+  .city-detail{position:static}
+  .stats-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  :root{--nav:58px}
+  .nav-links{display:none}
+  .nav .nav-plan{display:none}
+  .burger{display:block}
+  .drawer{display:flex}
+  .cmp-grid{grid-template-columns:1fr}
+  .laws{grid-template-columns:1fr}
+  .toolbar{position:static}
+  .day-card{scroll-margin-top:calc(var(--nav) + 16px)}
+  .hero{padding-bottom:120px}
+  .moon{width:76px;height:76px;top:10%;right:6%}
+}
+@media (max-width:720px){
+  .map-scroll svg{min-width:680px}
+  .map-hint{display:block}
+  .chart-inner{min-width:760px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .plan-switch{grid-template-columns:1fr;max-width:480px}
+  .hero-title-row{gap:14px}
+  .seal{width:52px;height:52px}
+  .seal b{font-size:15px}
+  .cd-cell{min-width:62px}
+  .cd-cell b{font-size:24px}
+  .sec{padding:56px 0 20px}
+  .sec-head{gap:12px}
+  .sec-no{width:38px;height:38px;font-size:13px}
+  .day-head{gap:12px;padding:14px}
+  .day-num{width:64px}
+  .day-num b{font-size:20px}
+  .dd-tip{margin-left:14px}
+  .compact .dd-tip{margin-left:14px}
+  .tb-row{gap:8px}
+  .hero-cta .btn{flex:1;justify-content:center;min-width:150px}
+}
+@media (max-width:560px){
+  body{font-size:15px}
+  .tips-grid{grid-template-columns:1fr}
+  .anchor-chips{gap:7px}
+  .chip{font-size:12px;padding:6px 11px}
+  .day-num{width:56px}
+  .day-num b{font-size:18px}
+  .day-num small{font-size:10px}
+  .day-main h4{font-size:13.5px}
+  .chev{width:24px;height:24px}
+  .cd-cells{gap:7px}
+  .cd-cell{min-width:56px;padding:8px 5px 6px}
+  .cd-cell b{font-size:21px}
+  .rc-stop{font-size:12px;padding:5px 9px}
+  .foot-grid{flex-direction:column}
+  .cat-strip{gap:10px}
+  .tb-search{min-width:120px}
+}
+@media (max-width:390px){
+  .wrap{width:94vw}
+  .hero-title-row{flex-direction:column;gap:12px}
+  .seal{transform:rotate(4deg)}
+  .stats-grid{gap:8px}
+  .stat b{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  #snow{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ================= 导航 ================= -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="#F5B942" stroke-width="1.6" opacity=".8"/>
+        <path d="M8 27 L16 14 L21 21 L26 11 L33 27 Z" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M14.5 16.5 L16 14 L17.6 16.4 M24.4 14 L26 11 L27.7 14.2" stroke="#EAF1FF" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <circle cx="20" cy="31.5" r="1.8" fill="#F43F2E"/>
+      </svg>
+      <span><span class="brand-name">滇西北大环线</span><span class="brand-sub">2027 · 丁未春节</span></span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#map-sec">路线总览</a>
+      <a href="#alt-sec">海拔适应</a>
+      <a href="#itin-sec">逐日行程</a>
+      <a href="#cmp-sec">双案对比</a>
+      <a href="#tips-sec">实用锦囊</a>
+    </nav>
+    <div class="nav-plan" role="group" aria-label="切换方案">
+      <button data-set-plan="p1" aria-pressed="false">🏮 大理跨年</button>
+      <button data-set-plan="p2" aria-pressed="true">🏔 香格里拉跨年</button>
+    </div>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="打开菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <a href="#map-sec">🧭 路线总览</a>
+  <a href="#alt-sec">⛰ 海拔适应</a>
+  <a href="#itin-sec">🗓 逐日行程</a>
+  <a href="#cmp-sec">⚖️ 双案对比</a>
+  <a href="#tips-sec">🐱 实用锦囊</a>
+  <div class="nav-plan" role="group" aria-label="切换方案">
+    <button data-set-plan="p1" aria-pressed="false">🏮 方案一 · 大理跨年</button>
+    <button data-set-plan="p2" aria-pressed="true">🏔 方案二 · 香格里拉跨年</button>
+  </div>
+</div>
+
+<!-- ================= Hero ================= -->
+<section class="hero" id="top">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="moon" data-plx="0.10" aria-hidden="true"></div>
+  <div class="hero-mount" data-plx="0.05" aria-hidden="true">
+    <svg viewBox="0 0 1440 340" preserveAspectRatio="none">
+      <path d="M0 340 L0 250 L120 190 L220 240 L340 150 L430 215 L560 120 L660 200 L780 140 L900 220 L1020 160 L1140 230 L1260 180 L1360 235 L1440 200 L1440 340 Z" fill="#101B33"/>
+      <path d="M540 138 L560 120 L582 140 M760 158 L780 140 L800 160 M320 168 L340 150 L362 170" stroke="#BFD4FF" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+    </svg>
+  </div>
+  <div class="hero-mount" data-plx="0.12" aria-hidden="true" style="opacity:.95">
+    <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path d="M0 240 L0 190 L160 130 L300 185 L460 110 L600 175 L760 105 L920 180 L1080 125 L1240 185 L1380 145 L1440 170 L1440 240 Z" fill="#0D1526"/>
+    </svg>
+  </div>
+  <div class="hero-mount" data-plx="0.20" aria-hidden="true">
+    <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+      <path d="M0 150 L0 110 L200 70 L400 105 L620 55 L840 100 L1060 65 L1280 100 L1440 80 L1440 150 Z" fill="#0B1220"/>
+    </svg>
+  </div>
+
+  <div class="wrap hero-inner">
+    <span class="eyebrow reveal in">🧭 2027 春节 · 带猫自驾路书</span>
+    <div class="hero-title-row reveal in d1">
+      <h1>滇西北 · 大环线</h1>
+      <div class="seal" aria-label="丁未春节印章"><b>丁未</b><small>2027</small></div>
+    </div>
+    <p class="hero-sub reveal in d1">29 天双方案对比 · 除夕在大理，还是在香格里拉？</p>
+    <p class="hero-en reveal in d2">Yunnan Northwest Loop · Spring Festival 2027 · With a Cat</p>
+
+    <div class="anchor-chips reveal in d2">
+      <span class="chip">📅 1.23 周六 · 长沙出发</span>
+      <span class="chip">🏁 2.20 周六 · 傍晚到家</span>
+      <span class="chip red">🧧 除夕 2.5 · 初一 2.6</span>
+      <span class="chip gold">🆓 高速免费 2.5 – 2.13</span>
+      <span class="chip cyan">🛣 总里程 ≈ 4900 km</span>
+      <span class="chip green">🐱 健康成猫 · 全程同行</span>
+    </div>
+
+    <div class="countdown reveal in d3" id="countdown" aria-live="polite"></div>
+
+    <div class="plan-switch reveal in d3" role="group" aria-label="选择跨年方案">
+      <button class="plan-opt" data-set-plan="p1" aria-pressed="false">
+        <span class="po-emoji">🏮</span>
+        <h3>方案一 · 除夕在大理过</h3>
+        <p>昆明 6 天 → 大理 7 天跨年 → 丽江 4 天 → 香格里拉 5 天<br>低海拔跨年，人猫最稳；但丽江撞春节高峰</p>
+        <span class="po-alt"><span class="po-dot" style="background:var(--green)"></span>除夕海拔 2000m · 风险最低</span>
+        <span class="po-check">✓</span>
+      </button>
+      <button class="plan-opt" data-set-plan="p2" aria-pressed="true">
+        <span class="po-emoji">🏔</span>
+        <h3>方案二 · 除夕在香格里拉过</h3>
+        <p>昆明 5 天 → 大理初访 → 丽江 4 天节前最清净 → 香格里拉藏式跨年 → 大理 5 天<br>完全错峰；但除夕夜在 3300m</p>
+        <span class="po-alt"><span class="po-dot" style="background:var(--warn)"></span>除夕海拔 3300m · 备氧保暖</span>
+        <span class="po-now">现行方案</span>
+        <span class="po-check">✓</span>
+      </button>
+    </div>
+
+    <div class="route-chain" id="routeChain" aria-label="当前方案路线"></div>
+
+    <div class="hero-cta reveal in d3">
+      <a class="btn btn-primary" href="#itin-sec">🗓 查看逐日行程</a>
+      <a class="btn btn-ghost" href="#cmp-sec">⚖️ 对比两方案</a>
+      <button class="btn btn-ghost" id="heroExport">⤓ 导出行程单</button>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">向下滑动 · 探索路线<span>⌄</span></div>
+</section>
+
+<!-- ================= 数据带 ================= -->
+<section class="stats" aria-label="行程关键数据">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal"><b><span data-count="29">0</span></b><span>天 · 全程</span></div>
+      <div class="stat reveal d1"><b><span data-count="28">0</span></b><span>晚 · 住宿</span></div>
+      <div class="stat reveal d2"><b><i>≈</i><span data-count="4900">0</span></b><span>km · 总里程</span></div>
+      <div class="stat reveal"><b><span data-count="3300">0</span></b><span>m · 最高住宿海拔</span></div>
+      <div class="stat reveal d1"><b><span data-count="9">0</span></b><span>天 · 春节假期</span></div>
+      <div class="stat reveal d2"><b><span data-count="1">0</span></b><span>只猫 · 全程同行 🐱</span></div>
+    </div>
+    <div class="nights reveal">
+      <div class="nights-head">
+        <h3>🛏 28 晚住宿分布</h3>
+        <span id="nightsPlanLabel">随方案切换</span>
+      </div>
+      <div class="nights-bar" id="nightsBar" role="img" aria-label="住宿晚数分布条形图"></div>
+      <div class="nights-legend" id="nightsLegend"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 路线示意图 ================= -->
+<section class="sec" id="map-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">01</span>
+      <div><h2>路线总览 · 示意地图</h2><p>点选城市查看住宿与亮点 · 路线随方案实时切换 · 🚗 光点沿全程巡航</p></div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="map-grid">
+      <div class="panel map-panel reveal">
+        <div class="map-scroll">
+          <svg id="mapSvg" viewBox="0 0 1000 600" role="img" aria-label="滇西北大环线示意地图"></svg>
+        </div>
+        <div class="map-hint">← 左右滑动查看全图 · 点按城市节点 →</div>
+        <div class="map-legend">
+          <span><i class="lg-line"></i>去程</span>
+          <span><i class="lg-line dash"></i>返程</span>
+          <span>🚗 巡航光点</span>
+          <span>● 城市节点可点选</span>
+          <span style="color:var(--dim)">示意图 · 非导航底图</span>
+        </div>
+      </div>
+      <aside class="panel city-detail reveal d1" id="cityDetail" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 海拔剖面 ================= -->
+<section class="sec" id="alt-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">02</span>
+      <div><h2>海拔剖面 · 带猫阶梯适应</h2><p>住宿海拔逐日曲线 · 悬停 / 触摸查看当日详情 · 点击曲线跳转对应行程</p></div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="panel chart-panel reveal">
+      <div class="chart-scroll" id="chartScroll">
+        <div class="chart-inner" id="chartInner">
+          <svg id="chartSvg" viewBox="0 0 960 330" role="img" aria-label="29天住宿海拔剖面图"></svg>
+          <div class="chart-tip" id="chartTip"></div>
+        </div>
+      </div>
+      <div class="map-hint" style="display:none" id="chartHint">← 左右滑动查看 29 天完整曲线 →</div>
+      <div class="chart-legend">
+        <span><i class="lg-line" style="border-top-color:var(--teal)"></i>住宿海拔</span>
+        <span style="color:var(--purple)">┆ ⛰ 白天最高点（玉龙雪山 4506m / 普达措 3705m）</span>
+        <span style="color:var(--red-t)">🧧 春节假期 2.5 – 2.13（第 14–22 天）</span>
+      </div>
+    </div>
+    <div class="cat-strip reveal d1" id="catStrip"></div>
+  </div>
+</section>
+
+<!-- ================= 逐日行程 ================= -->
+<section class="sec" id="itin-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">03</span>
+      <div><h2>逐日行程 · 29 天</h2><p>点击卡片展开当日贴士 · 支持搜索 / 城市筛选 / 春节与转场过滤 / 一键导出</p></div>
+      <div class="sec-rule"></div>
+    </div>
+
+    <div class="toolbar" id="toolbar">
+      <div class="tb-row">
+        <div class="tb-plan" role="group" aria-label="切换方案">
+          <button data-set-plan="p1" aria-pressed="false">🏮 方案一</button>
+          <button data-set-plan="p2" aria-pressed="true">🏔 方案二</button>
+        </div>
+        <label class="tb-search">🔍<input id="searchInput" type="search" placeholder="搜索行程 / 城市 / 关键词…" aria-label="搜索行程"></label>
+        <span class="tb-count" id="dayCount">29 / 29 天</span>
+      </div>
+      <div class="tb-row">
+        <div class="tb-chips" id="cityChips" role="group" aria-label="按城市筛选"></div>
+        <button class="tb-toggle" id="tgHoliday" aria-pressed="false">🧧 春节假期</button>
+        <button class="tb-toggle cool" id="tgTransfer" aria-pressed="false">🚗 只看转场</button>
+        <button class="tb-toggle cool" id="tgDensity" aria-pressed="false">⇕ 紧凑</button>
+        <button class="tb-toggle cool" id="btnExpand" aria-pressed="false">⌄ 全部展开</button>
+        <button class="tb-toggle" id="btnExport" style="border-color:rgba(245,185,66,.45);color:var(--gold-t)">⤓ 导出行程单</button>
+        <button class="tb-clear" id="btnClear">✕ 清除筛选</button>
+      </div>
+    </div>
+
+    <div class="day-list" id="dayList"></div>
+  </div>
+</section>
+
+<!-- ================= 双案对比 ================= -->
+<section class="sec" id="cmp-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">04</span>
+      <div><h2>双案对比 · 怎么选</h2><p>更在意猫咪安全与年夜饭 → 方案一；更想要清净丽江与藏式新年 → 方案二</p></div>
+      <div class="sec-rule"></div>
+    </div>
+
+    <div class="cmp-grid">
+      <article class="cmp-card p1 reveal" id="cmpCard1">
+        <span class="cmp-ribbon">当前方案 ✓</span>
+        <h3>🏮 方案一 · 除夕在大理过</h3>
+        <div class="cmp-route">长沙 → 昆明（6 天）→ <b style="color:var(--red-t)">大理（7 天 · 🧧除夕初一）</b> → 丽江（4 天）→ 香格里拉（5 天）→ 昆明 → 乐山 → 长沙</div>
+        <ul class="cmp-list good">
+          <li><b>跨年夜在 2000m 低海拔</b>：人和猫都轻松安全，全程无「除夕撞高反」风险</li>
+          <li>大理春节多数餐馆营业，<b>年夜饭好解决</b>，年味浓、洱海边晒太阳舒服</li>
+          <li>保持顺路顺序（昆明→大理→丽江→香格里拉），节前昆明 / 大理均为淡季低价</li>
+          <li>上高原整体后移到初六之后，游客渐落，虎跳峡 / 松赞林寺 / 普达措都好约</li>
+        </ul>
+        <ul class="cmp-list warn">
+          <li><b>丽江正撞春节最高峰（初二–初五）</b>：房价 3–5 倍、大索道 7 天前 0 点抢、拉市海骑马人多价高（已改为木府 + 黑龙潭）</li>
+          <li>大理连住 7 天偏长；2.16 香格里拉 → 昆明 8–9h 一天直达，略赶</li>
+        </ul>
+        <div class="cmp-cat">🐱 阶梯 1890 → 2000 → 2400 → 3300 完整，<b style="color:var(--green)">除夕夜风险最低</b>；适合年龄偏大或胆小的猫。</div>
+        <p class="cmp-fit">👉 适合：更在意猫咪安全、除夕安稳、吃好年夜饭</p>
+        <button class="btn btn-primary cmp-btn" data-set-plan="p1" data-toast="1">选择方案一 · 大理跨年</button>
+      </article>
+
+      <article class="cmp-card p2 reveal d1" id="cmpCard2">
+        <span class="cmp-ribbon">当前方案 ✓</span>
+        <h3>🏔 方案二 · 除夕在香格里拉过 <small style="font-size:12px;color:var(--dim)">（现行）</small></h3>
+        <div class="cmp-route">长沙 → 昆明（5 天）→ 大理初访 → 丽江（4 天 · 节前最清净）→ <b style="color:var(--gold-t)">香格里拉（5 天 · 🧧藏式跨年）</b> → 大理（5 天）→ 昆明 → 乐山 → 长沙</div>
+        <ul class="cmp-list good">
+          <li><b>丽江完全避开春节高峰</b>：节前一周全年最清净、房价最低，大索道 / 骑马都好约</li>
+          <li>独克宗古城藏式新年跨年体验独一无二（除夕转经筒、初一松赞林寺进香）</li>
+          <li>春节高峰客流在低海拔的大理消化，2.11–2.13 早点出门即可错峰</li>
+          <li>节奏均衡：高海拔后有大理 5 晚下撤恢复 + 昆明 3 晚休整，返程从容</li>
+        </ul>
+        <ul class="cmp-list warn">
+          <li><b>除夕夜在 3300m</b>：人猫当晚进入全程最高海拔 + 冬夜 −10℃，当天还在转场</li>
+          <li>香格里拉餐馆除夕多数歇业，年夜饭靠酒店藏式火锅 / 自煮；高原上少饮酒</li>
+        </ul>
+        <div class="cmp-cat">🐱 除夕在 3300m 是<b style="color:var(--warn)">全程唯一压力点</b>；春节档「可携宠 + 供暖」房少，须提前 2–3 周锁定。</div>
+        <p class="cmp-fit">👉 适合：更想要清净的丽江、独特的藏式新年、整体节奏最顺</p>
+        <button class="btn btn-primary cmp-btn" data-set-plan="p2" data-toast="1">选择方案二 · 香格里拉跨年</button>
+      </article>
+    </div>
+
+    <div class="panel versus reveal">
+      <div class="versus-scroll">
+        <table>
+          <thead><tr><th>关键维度</th><th>🏮 方案一 · 大理跨年</th><th>🏔 方案二 · 香格里拉跨年</th></tr></thead>
+          <tbody>
+            <tr><td>除夕夜海拔</td><td><span class="vtone g">2000m · 大理古城，低海拔安稳</span></td><td><span class="vtone b">3300m · 独克宗，当晚抵最高海拔</span></td></tr>
+            <tr><td>跨年体验</td><td><span class="vtone g">古城年味浓 · 洱海边晒太阳</span></td><td><span class="vtone g">藏式转经筒跨年 · 独一无二</span></td></tr>
+            <tr><td>年夜饭</td><td><span class="vtone g">多数餐馆营业 · 提前订位即可</span></td><td><span class="vtone w">餐馆多歇业 · 靠酒店火锅 / 自煮</span></td></tr>
+            <tr><td>丽江时段</td><td><span class="vtone b">初二–初五最高峰 · 房价 3–5 倍</span></td><td><span class="vtone g">节前一周 · 全年最清净最低价</span></td></tr>
+            <tr><td>上高原时机</td><td><span class="vtone g">初六之后 · 客流渐落好预约</span></td><td><span class="vtone w">除夕当天转场 3300m · 需刻意排轻</span></td></tr>
+            <tr><td>猫咪压力</td><td><span class="vtone g">阶梯完整 · 除夕夜风险最低</span></td><td><span class="vtone w">除夕 3300m 为唯一压力点 · 备氧</span></td></tr>
+            <tr><td>返程节奏</td><td><span class="vtone w">2.16 香格里拉→昆明 8–9h 略赶</span></td><td><span class="vtone g">大理 5 晚下撤 + 昆明 3 晚 · 从容</span></td></tr>
+            <tr><td>春节订房</td><td><span class="vtone w">丽江段难订 · 提前 2–3 周锁定</span></td><td><span class="vtone w">香格里拉可携宠+供暖房少 · 提前 2–3 周</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="laws">
+      <div class="law reveal"><b>🏨 铁律一 · 住宿</b><p>春节档（2.5–2.13）住宿<b>提前 2–3 周锁定</b>，并电话确认「可携宠 + 供暖」；香格里拉冬夜 −10℃，供暖是底线。</p></div>
+      <div class="law reveal d1"><b>🎫 铁律二 · 抢票</b><p>玉龙雪山大索道<b>提前 7 天 0 点</b>在「丽江旅游集团」小程序抢票；抢不到改云杉坪 + 蓝月谷，同样出片。</p></div>
+      <div class="law reveal d2"><b>⛰ 铁律三 · 高原</b><p>香格里拉段<b>氧气瓶人和猫都要备</b>（丽江有售）；高原少饮酒、动作放慢，抵达第一天刻意排轻。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 实用锦囊 ================= -->
+<section class="sec" id="tips-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">05</span>
+      <div><h2>带猫同行 · 实用锦囊</h2><p>阶梯适应 / 住宿 / 高原 / 行车 / 抢票 / 费用 / 年夜饭 / 猫咪独处</p></div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card reveal"><span class="ti">🐱</span><h3>阶梯适应</h3><p>住宿海拔 <b>1890 → 2000 → 2400 → 3300</b>，每级停留 2 晚以上再上攀；香格里拉第一天刻意排轻，观察猫咪饮水与呼吸。</p></div>
+      <div class="tip-card reveal d1"><span class="ti">🏨</span><h3>住宿铁律</h3><p>春节档 2.5–2.13 房源紧张，<b>提前 2–3 周锁定</b>并电话确认「可携宠 + 供暖」；香格里拉段供暖不达标立即换房。</p></div>
+      <div class="tip-card reveal d2"><span class="ti">⛰</span><h3>高原守则</h3><p><b>氧气瓶人和猫都备</b>（丽江有售）；少饮酒、慢动作；普达措徒步猫留酒店，<b>8 小时内返回</b>。</p></div>
+      <div class="tip-card reveal d3"><span class="ti">🚗</span><h3>冬季行车</h3><p>冬季<b>白天行车防凝冻</b>，贵州段与昭通–宜宾段尤其注意桥隧暗冰；出发前检查胎压 / 防冻液，返程前做保养。</p></div>
+      <div class="tip-card reveal"><span class="ti">🎫</span><h3>抢票日历</h3><p>玉龙雪山大索道提前 7 天 0 点「丽江旅游集团」小程序开抢。<span class="tip-live" id="ticketTip"></span></p></div>
+      <div class="tip-card reveal d1"><span class="ti">💰</span><h3>费用窗口</h3><p>高速免费 <b>2.5 0:00 – 2.13 24:00</b>（9 天）；返程 2.18–2.20 过路费约 <b>900–1000 元</b>；方案一丽江春节房价 3–5 倍。</p></div>
+      <div class="tip-card reveal d2"><span class="ti">🍲</span><h3>年夜饭攻略</h3><p id="nyeTip"></p></div>
+      <div class="tip-card reveal d3"><span class="ti">🏠</span><h3>猫咪独处</h3><p>石林 / 九乡 / 普达措等景区禁宠，猫留酒店<b>单次 ≤ 8 小时</b>；出门前留足水粮、开好供暖；除夕烟花怕响，关窗放白噪音。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 页脚 ================= -->
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">滇西北大环线 · 2027 丁未春节</div>
+      <div class="foot-anchors">
+        <span>📅 1.23 长沙出发</span><span>🧧 2.5 除夕</span><span>🏮 2.6 初一</span><span>🆓 2.13 免费窗口结束</span><span>🏁 2.20 元宵到家</span>
+      </div>
+    </div>
+    <p class="foot-note">
+      <b>配套逐日详解</b>：《云南滇西北大环线29日攻略-2027春节带猫版.docx》（方案二全文版）。<br>
+      地图为离线示意图（非导航底图），海拔为住宿地近似值；路况 / 票价 / 营业时间以出行时实际为准。<br>
+      健康成猫两方案均可全程同行 · 祝旅途与跨年皆安稳 🐱🧧
+    </p>
+  </div>
+</footer>
+
+<button class="backtop" id="backtop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="text-align:center;padding:20px;color:#F5B942">需启用 JavaScript 以查看交互路线与逐日行程。</p></noscript>
+
+<script>
+"use strict";
+/* ================================================================
+   数据层
+================================================================ */
+const CITIES = {
+  changsha:{name:"长沙",alt:50,lng:112.94,lat:28.23,color:"#F43F2E",vibe:"家 · 起终点",
+    hl:["1.23 下午出发","2.20 元宵傍晚回家"],cat:"起终点 · 到家先安顿猫，再卸行李。"},
+  huaihua:{name:"怀化 / 贵定",alt:300,lng:109.98,lat:27.55,color:"#94A3B8",vibe:"中转站 · 防凝冻",
+    hl:["冬季白天行车","天黑前入住","贵州段桥隧多"],cat:"中转夜 · 猫包后排固定，途中少开箱。"},
+  kunming:{name:"昆明",alt:1890,lng:102.83,lat:24.88,color:"#2DD4BF",vibe:"春城 · 红嘴鸥与花市",
+    hl:["翠湖红嘴鸥","讲武堂","斗南花市","西山龙门","石林 / 九乡","野生菌火锅"],cat:"1890m 第一级适应 · 抵达当晚观察猫咪饮水与呼吸。"},
+  dali:{name:"大理",alt:2000,lng:100.27,lat:25.61,color:"#38BDF8",vibe:"风花雪月 · 洱海慢生活",
+    hl:["龙龛日出","S 湾骑行","喜洲古镇","双廊 · 理想邦","苍山寂照庵","古城年味"],cat:"2000m 舒适级 · 方案一的除夕就停在这里，全程最稳。"},
+  lijiang:{name:"丽江",alt:2400,lng:100.23,lat:26.86,color:"#C084FC",vibe:"雪山下的古城",
+    hl:["玉龙雪山 4506m","蓝月谷","束河 · 白沙","木府 · 黑龙潭","拉市海候鸟"],cat:"2400m 过渡级 · 在此买齐人和猫的氧气瓶再上高原。"},
+  shangrila:{name:"香格里拉",alt:3300,lng:99.71,lat:27.83,color:"#F5B942",vibe:"月光之城 · 藏地新春",
+    hl:["独克宗转经筒","松赞林寺","普达措属都湖","纳帕海黑颈鹤","巴拉格宗","藏服写真"],cat:"3300m 全程最高 · 备氧 + 供暖，抵达第一天刻意排轻。"},
+  leshan:{name:"乐山",alt:400,lng:103.77,lat:29.55,color:"#FB923C",vibe:"大佛与美食",
+    hl:["乐山大佛","甜皮鸭","跷脚牛肉"],cat:"400m 低海拔恢复 · 返程前的美食犒赏站。"},
+  home:{name:"长沙 · 家",alt:50,color:"#F43F2E",vibe:"元宵团圆 🏮"}
+};
+const LUNAR = {"2.5":"除夕","2.6":"初一","2.7":"初二","2.8":"初三","2.9":"初四","2.10":"初五","2.11":"初六","2.12":"初七","2.13":"初八","2.20":"元宵"};
+
+/* 每日：d日期 week星期 title行程 tip贴士 stay住宿 km里程 tags标签 peak白天最高点 */
+const P1 = [
+ {d:1,date:"1.23",week:"周六",title:"下午长沙出发 → 怀化 / 贵定（冬季白天行车防凝冻）",stay:"huaihua",km:"≈420 km",tags:["transfer","toll"],tip:"出发前加满油、检查胎压与防冻液；贵州段桥隧多、冬季易凝冻，务必<b>天黑前入住</b>。猫包后排固定，途中少开箱。"},
+ {d:2,date:"1.24",week:"周日",title:"继续赶路，下午抵昆明（1890m · 人猫第一级适应）",stay:"kunming",km:"≈850 km",tags:["transfer","toll"],tip:"早出发、午后抵达即入住休整；昆明海拔 1890m，今晚<b>观察猫咪饮水与呼吸</b>，人早睡、不饮酒。"},
+ {d:3,date:"1.25",week:"周一",title:"翠湖红嘴鸥（1–3 月限定）· 讲武堂 · 海埂大坝 · 斗南花市",stay:"kunming",tags:[],tip:"红嘴鸥上午最活跃；斗南花市傍晚最热闹，年花可先踩点。景区猫留酒店，<b>单次不超过 8 小时</b>。"},
+ {d:4,date:"1.26",week:"周二",title:"官渡古镇 · 云南省博物馆",stay:"kunming",tags:[],tip:"云南省博物馆周一闭馆，今日周二正常开放；室内景点多，适合给猫留出独处时间，回酒店多陪玩。"},
+ {d:5,date:"1.27",week:"周三",title:"西山龙门（跨湖大索道）· 捞渔河 / 海洪湿地",stay:"kunming",tags:[],tip:"跨湖索道风大注意保暖；湿地日落光线最佳在 17:30 后，带长焦拍海鸥。"},
+ {d:6,date:"1.28",week:"周四",title:"石林一日游 或 九乡溶洞（二选一 · 猫留酒店）",stay:"kunming",tags:["cat"],tip:"两个景区都不能带宠物；出门前留足水粮、开好供暖，<b>8 小时内返回</b>。石林风大防晒，九乡洞内湿滑。"},
+ {d:7,date:"1.29",week:"周五",title:"云南野生动物园 或 花市补漏；傍晚海埂散步",stay:"kunming",tags:[],tip:"野生动物园同样猫留酒店；若想轻松，改花市买年花 + 海埂喂鸥，为明天休整日留力。"},
+ {d:8,date:"1.30",week:"周六",title:"昆明机动休整：洗衣补货 · 车辆检查 · 采购物资 · 早睡",stay:"kunming",tags:["rest"],tip:"检查机油 / 玻璃水 / 备胎；采购高原物资：<b>氧气瓶、保暖贴、猫粮加量装</b>。明早进大理，今晚早睡。"},
+ {d:9,date:"1.31",week:"周日",title:"昆明 → 大理（350km · 4–5h），傍晚洱海日落（节前淡季）",stay:"dali",km:"350 km",tags:["transfer","toll"],tip:"楚雄服务区午餐；大理古城外围停车更便宜，客栈<b>确认可携宠 + 供暖</b>再入住。"},
+ {d:10,date:"2.1",week:"周一",title:"海西生态线：龙龛日出 · S 湾骑行 · 喜洲",stay:"dali",tags:[],tip:"龙龛码头日出约 7:50；生态廊道禁机动车，租电动车或骑行；喜洲破酥粑粑趁热吃。"},
+ {d:11,date:"2.2",week:"周二",title:"海东壮阔线：挖色 · 鹿卧山 · 双廊 · 理想邦",stay:"dali",tags:[],tip:"海东线适合自驾环湖，光线下午最佳；双廊节前人少，理想邦拍照注意风大。"},
+ {d:12,date:"2.3",week:"周三",title:"苍山感通索道 · 寂照庵斋饭 · 崇圣寺三塔",stay:"dali",tags:[],tip:"寂照庵斋饭 11:30 开餐需早到；感通索道现场可购票，苍山紫外线强备墨镜。"},
+ {d:13,date:"2.4",week:"周四",title:"无为寺 / 凤阳邑 · 者摩山日落",stay:"dali",tags:[],tip:"凤阳邑茶马古道是《去有风的地方》取景地；者摩山看大理坝子全景，日落后山路慢行。"},
+ {d:14,date:"2.5",week:"周五",title:"大理放空跨年：古城年味、买年花；年夜饭提前订（多数餐馆营业）",stay:"dali",tags:["festival"],tip:"年夜饭仍需<b>提前 1–2 天订位</b>；古城晚上有烟花与灯会，猫怕响声——留酒店关窗、放白噪音。"},
+ {d:15,date:"2.6",week:"周六",title:"洱海边晒太阳 · 古城新春活动；人猫彻底休整",stay:"dali",tags:["festival","rest"],tip:"初一古城有新春市集与舞龙；不排远途，让人猫在 <b>2000m 低海拔</b>彻底缓过来。"},
+ {d:16,date:"2.7",week:"周日",title:"大理 → 丽江（200km · 初二）⚠️ 春节高峰：外围停车、夜游古城",stay:"lijiang",km:"200 km",tags:["transfer","free","warn"],tip:"春节高峰房价 3–5 倍，务必提前锁定；古城内禁车，停外围停车场步行进入，<b>夜游比白天人少</b>。"},
+ {d:17,date:"2.8",week:"周一",title:"玉龙雪山冰川公园或云杉坪 · 蓝月谷（⚠️ 大索道提前 7 天 0 点抢票）",stay:"lijiang",tags:["warn","cat"],peak:4506,tip:"<b>2.8 用票 → 2.1 零点</b>「丽江旅游集团」小程序抢；冰川公园 4506m 量力而行，抢不到改云杉坪 + 蓝月谷同样出片。猫留酒店。"},
+ {d:18,date:"2.9",week:"周二",title:"束河古镇 · 玉湖村龙女湖（相对错峰）",stay:"lijiang",tags:[],tip:"束河比大研清净；玉湖村石头房 + 雪山倒影，海拔约 2800m 注意防风保暖。"},
+ {d:19,date:"2.10",week:"周三",title:"木府 · 黑龙潭倒影 · 忠义市场（拉市海骑马春节人多价高，可自由替换）",stay:"lijiang",tags:[],tip:"黑龙潭拍玉龙雪山倒影要<b>上午无风时</b>；忠义市场买火腿与菌子干货当伴手礼。"},
+ {d:20,date:"2.11",week:"周四",title:"丽江 → 虎跳峡补游 1–2h（高峰渐落）→ 香格里拉 3300m；独克宗 · 转经筒",stay:"shangrila",km:"≈180 km",tags:["transfer","free","plateau"],tip:"上虎跳栈道往返约 1h；今晚进入<b>全程最高住宿海拔</b>，动作放慢、不饮酒，人猫氧气瓶都备好（丽江已购）。"},
+ {d:21,date:"2.12",week:"周五",title:"松赞林寺 + 古城轻量日（高原第一天刻意排轻）",stay:"shangrila",tags:["plateau"],tip:"松赞林寺台阶多，慢走多歇；独克宗转经筒世界最大，转单数圈祈福。今晚务必<b>供暖充足</b>。"},
+ {d:22,date:"2.13",week:"周六",title:"普达措属都湖徒步（猫留酒店 · 8 小时内返回；假期最后一天）",stay:"shangrila",tags:["cat","plateau"],peak:3705,tip:"属都湖栈道约 3.3km、海拔 3705m，走慢些；景区禁宠，出发前安顿好猫的水粮与供暖，<b>8 小时内返回</b>。"},
+ {d:23,date:"2.14",week:"周日",title:"纳帕海环湖（冬季黑颈鹤）· 藏服写真（调休上班日，人少）",stay:"shangrila",tags:["plateau"],tip:"纳帕海冬季是黑颈鹤越冬地，带长焦；藏服写真选古城内店，拍完及时回酒店暖猫。"},
+ {d:24,date:"2.15",week:"周一",title:"巴拉格宗 或 唐卡 / 藏香非遗 · 伴手礼收尾",stay:"shangrila",tags:["plateau"],tip:"巴拉格宗往返约 2h 车程，峡谷海拔略低更舒适；伴手礼选牦牛肉干、藏香、松茸干片。"},
+ {d:25,date:"2.16",week:"周二",title:"香格里拉 → 昆明（≈630km · 8–9h 长途直达）；晚上野生菌火锅",stay:"kunming",km:"≈630 km",tags:["transfer","toll"],tip:"天亮出发、中途两次休息；今晚回 1890m 人猫都轻松，<b>野生菌火锅务必煮透</b>。"},
+ {d:26,date:"2.17",week:"周三",title:"昆明休整：翠湖喂海鸥 · 车辆保养 · 猫咪洗澡",stay:"kunming",tags:["rest"],tip:"长途后检查底盘与胎压；猫咪洗澡选温暖午后，洗完<b>彻底吹干</b>防感冒。"},
+ {d:27,date:"2.18",week:"周四",title:"昆明 → 乐山（850–900km · 经昭通宜宾防凝冻；已出免费窗口）",stay:"leshan",km:"≈880 km",tags:["transfer","toll"],tip:"昭通–宜宾段冬季多雾凇凝冻，出发前看路况；过路费恢复收取，备好 ETC。"},
+ {d:28,date:"2.19",week:"周五",title:"乐山大佛 · 甜皮鸭 · 跷脚牛肉美食巡礼",stay:"leshan",tags:[],tip:"大佛栈道春节后人流回落，上午光线好；甜皮鸭认准老字号，跷脚牛肉配干碟。"},
+ {d:29,date:"2.20",week:"周六",title:"乐山 → 长沙（1250km），傍晚到家 🏠",stay:"home",km:"1250 km",tags:["transfer","toll"],tip:"全程最长一天：<b>天亮即出发</b>、每 2h 进服务区休息；恰逢正月十五元宵，晚上到家吃汤圆团圆 🏮。到家先安顿猫。"}
+];
+const P2 = [
+ {d:1,date:"1.23",week:"周六",title:"下午长沙出发 → 怀化 / 贵定（冬季白天行车防凝冻）",stay:"huaihua",km:"≈420 km",tags:["transfer","toll"],tip:"出发前加满油、检查胎压与防冻液；贵州段桥隧多、冬季易凝冻，务必<b>天黑前入住</b>。猫包后排固定，途中少开箱。"},
+ {d:2,date:"1.24",week:"周日",title:"继续赶路，下午抵昆明（1890m · 人猫第一级适应）",stay:"kunming",km:"≈850 km",tags:["transfer","toll"],tip:"早出发、午后抵达即入住休整；昆明海拔 1890m，今晚<b>观察猫咪饮水与呼吸</b>，人早睡、不饮酒。"},
+ {d:3,date:"1.25",week:"周一",title:"翠湖红嘴鸥（1–3 月限定）· 讲武堂 · 海埂大坝 · 斗南花市",stay:"kunming",tags:[],tip:"红嘴鸥上午最活跃；斗南花市傍晚最热闹。<b>今晚 0 点记得抢 2.1 玉龙雪山大索道票</b>（提前 7 天）。"},
+ {d:4,date:"1.26",week:"周二",title:"官渡古镇 · 云南省博物馆",stay:"kunming",tags:[],tip:"云南省博物馆周一闭馆，今日周二正常开放；室内景点多，适合给猫留出独处时间，回酒店多陪玩。"},
+ {d:5,date:"1.27",week:"周三",title:"西山龙门（跨湖大索道）· 捞渔河 / 海洪湿地",stay:"kunming",tags:[],tip:"跨湖索道风大注意保暖；湿地日落光线最佳在 17:30 后，带长焦拍海鸥。"},
+ {d:6,date:"1.28",week:"周四",title:"石林一日游 或 九乡溶洞（二选一 · 猫留酒店）",stay:"kunming",tags:["cat"],tip:"两个景区都不能带宠物；出门前留足水粮、开好供暖，<b>8 小时内返回</b>。石林风大防晒，九乡洞内湿滑。"},
+ {d:7,date:"1.29",week:"周五",title:"昆明机动休整：洗衣补货 · 车辆检查 · 采购高原物资 · 早睡",stay:"kunming",tags:["rest"],tip:"提前备齐<b>氧气瓶（人和猫）、保暖贴与猫粮</b>；明早进大理初访，节奏开始加快。"},
+ {d:8,date:"1.30",week:"周六",title:"昆明 → 大理初访（350km），傍晚洱海日落",stay:"dali",km:"350 km",tags:["transfer","toll"],tip:"只住一晚，选海西看日出方便的客栈；晚饭古城解决，早点休息明早有日出。"},
+ {d:9,date:"1.31",week:"周日",title:"上午龙龛日出 · S 湾骑行 · 喜洲；下午 → 丽江，夜游古城",stay:"lijiang",km:"200 km",tags:["transfer","toll"],tip:"日出约 7:50，看完日出骑行 S 湾、喜洲午餐后出发；丽江<b>节前房价全年最低</b>，夜游古城最清净。"},
+ {d:10,date:"2.1",week:"周一",title:"玉龙雪山（冰川公园 4506m 或云杉坪）· 蓝月谷 · 白沙（节前票好抢）",stay:"lijiang",tags:["cat"],peak:4506,tip:"<b>2.1 用票 → 1.25 零点</b>「丽江旅游集团」小程序抢，节前基本稳；白沙壁画 + 雪山背景咖啡馆值得留 1h。猫留酒店。"},
+ {d:11,date:"2.2",week:"周二",title:"束河古镇 · 玉湖村龙女湖",stay:"lijiang",tags:[],tip:"束河清晨最安静；玉湖村海拔约 2800m，风大备羽绒。"},
+ {d:12,date:"2.3",week:"周三",title:"拉市海骑马（冬季候鸟）· 忠义市场 · 古城酒吧",stay:"lijiang",tags:[],tip:"拉市海冬季有越冬候鸟，骑马选正规马场先谈价；节前酒吧不挤，早点回酒店陪猫。"},
+ {d:13,date:"2.4",week:"周四",title:"木府 · 黑龙潭倒影；备车 + 买氧气瓶（人和猫）· 早睡",stay:"lijiang",tags:["rest"],tip:"明天除夕上 3300m：今天<b>加满油、买好氧气瓶与路餐</b>，确认香格里拉客栈供暖与年夜饭，早睡。"},
+ {d:14,date:"2.5",week:"周五",title:"丽江 → 虎跳峡短停 → 香格里拉（3300m）；独克宗转经筒跨年 · 藏式年夜饭",stay:"shangrila",km:"≈180 km",tags:["transfer","free","festival","plateau","warn"],tip:"餐馆除夕多歇业，年夜饭靠<b>酒店藏式火锅或自煮</b>，提前一天确认；今晚人猫同抵全程最高海拔，少活动、不饮酒，氧气瓶放手边。"},
+ {d:15,date:"2.6",week:"周六",title:"松赞林寺（初一进香氛围）· 古城轻量休整（人猫适应高原）",stay:"shangrila",tags:["festival","plateau"],tip:"初一进香人多但氛围独有；全程慢动作，猫若食欲差及时吸氧并联系兽医；今晚 −10℃ <b>确认供暖</b>。"},
+ {d:16,date:"2.7",week:"周日",title:"普达措属都湖徒步（猫留酒店 · 8 小时内返回）",stay:"shangrila",tags:["cat","plateau"],peak:3705,tip:"栈道 3.3km、海拔 3705m，走慢多歇；出发前安顿好猫的水粮与供暖，<b>8 小时内返回</b>。"},
+ {d:17,date:"2.8",week:"周一",title:"纳帕海环湖（冬季黑颈鹤越冬）· 藏服写真",stay:"shangrila",tags:["plateau"],tip:"黑颈鹤清晨傍晚最易见；藏服写真选古城内店，室外拍摄控制在 1h 内防失温。"},
+ {d:18,date:"2.9",week:"周二",title:"巴拉格宗 或 唐卡 / 藏香非遗 · 伴手礼收尾",stay:"shangrila",tags:["plateau"],tip:"巴拉格宗峡谷海拔略低，适合高原最后一日放松；伴手礼牦牛肉干、藏香、松茸干片。"},
+ {d:19,date:"2.10",week:"周三",title:"香格里拉 → 大理（300km · 顺路上虎跳峡补游），此后连住 5 晚",stay:"dali",km:"300 km",tags:["transfer","free"],tip:"下撤到 2000m 人猫都明显轻松；上虎跳补游 1–2h，傍晚抵大理，<b>连住 5 晚不用挪窝</b>。"},
+ {d:20,date:"2.11",week:"周四",title:"海西生态线：龙龛日出 · S 湾 · 喜洲（假期尾声，早出发）",stay:"dali",tags:[],tip:"假期尾声客流仍高，日出与 S 湾赶早；喜洲粑粑与稻田咖啡安排上午。"},
+ {d:21,date:"2.12",week:"周五",title:"海东壮阔线：挖色 · 鹿卧山 · 双廊 · 理想邦",stay:"dali",tags:[],tip:"环海东自驾光线下午最佳；双廊春节人多，外围停车步行进入。"},
+ {d:22,date:"2.13",week:"周六",title:"苍山感通索道 · 寂照庵斋饭 · 崇圣寺三塔",stay:"dali",tags:[],tip:"假期最后一天，索道早班人少；寂照庵斋饭 11:30 开餐。"},
+ {d:23,date:"2.14",week:"周日",title:"无为寺 / 凤阳邑茶马古道 · 者摩山日落（调休上班日，人少）",stay:"dali",tags:[],tip:"调休上班日客流骤减，凤阳邑与者摩山随便拍；日落后山路慢行。"},
+ {d:24,date:"2.15",week:"周一",title:"大理 → 昆明（350km）；晚上野生菌火锅 + 海埂日落",stay:"kunming",km:"350 km",tags:["transfer","toll"],tip:"已出免费窗口，过路费恢复；海埂日落约 18:20，<b>野生菌火锅务必煮透</b>。"},
+ {d:25,date:"2.16",week:"周二",title:"昆明休整：翠湖喂海鸥 · 讲武堂；车辆保养 · 猫咪洗澡",stay:"kunming",tags:["rest"],tip:"讲武堂周一闭馆（今日周二正常）；长途前保养车辆，猫洗澡选温暖午后彻底吹干。"},
+ {d:26,date:"2.17",week:"周三",title:"昆明机动：斗南花市 / 湿地补漏 · 清点猫咪物资 · 早睡",stay:"kunming",tags:["rest"],tip:"清点猫粮猫砂与药品，明早 880km 长途，<b>天亮出发</b>。"},
+ {d:27,date:"2.18",week:"周四",title:"昆明 → 乐山（850–900km · 经昭通宜宾防凝冻；已出免费窗口）",stay:"leshan",km:"≈880 km",tags:["transfer","toll"],tip:"昭通–宜宾段冬季多雾凇凝冻，出发前看路况；过路费恢复收取，备好 ETC。"},
+ {d:28,date:"2.19",week:"周五",title:"乐山大佛 · 甜皮鸭 · 跷脚牛肉美食巡礼",stay:"leshan",tags:[],tip:"大佛栈道春节后人流回落，上午光线好；甜皮鸭认准老字号，跷脚牛肉配干碟。"},
+ {d:29,date:"2.20",week:"周六",title:"乐山 → 长沙（1250km），傍晚到家 🏠",stay:"home",km:"1250 km",tags:["transfer","toll"],tip:"全程最长一天：<b>天亮即出发</b>、每 2h 进服务区休息；恰逢正月十五元宵，晚上到家吃汤圆团圆 🏮。到家先安顿猫。"}
+];
+const PLANS = {
+  p1:{name:"方案一 · 除夕在大理过",emoji:"🏮",days:P1,festStay:"dali",
+      ticket:"当前方案：2.8 用票 → 2.1（周一）00:00 开抢",
+      nye:"大理春节多数餐馆营业，<b>提前 1–2 天订位</b>即可；古城年味浓，洱海边晒太阳跨年。烟花夜猫留酒店关窗。",
+      catNote:"阶梯 1890 → 2000 → 2400 → 3300 完整，除夕停在 2000m —— 全程最稳 🟢",catTone:"var(--green)"},
+  p2:{name:"方案二 · 除夕在香格里拉过",emoji:"🏔",days:P2,festStay:"shangrila",
+      ticket:"当前方案：2.1 用票 → 1.25（周一）00:00 开抢",
+      nye:"香格里拉除夕餐馆多歇业，靠<b>酒店藏式火锅 / 自煮</b>，提前一天与客栈确认；高原上少饮酒。",
+      catNote:"1890 → 2000（仅 1 晚）→ 2400 → 3300（除夕直达）—— 唯一压力点在除夕夜 🔴 备氧 + 供暖",catTone:"var(--warn)"}
+};
+const TAG_META = {
+  transfer:{i:"🚗",t:"转场",cls:""},festival:{i:"🧧",t:"春节",cls:"warn"},
+  plateau:{i:"🏔",t:"高原",cls:"plateau"},cat:{i:"🐱",t:"猫留酒店",cls:"cat"},
+  warn:{i:"⚠️",t:"注意",cls:"warn"},rest:{i:"🛠",t:"休整",cls:""},
+  free:{i:"🆓",t:"高速免费",cls:"free"},toll:{i:"💰",t:"收费",cls:"toll"}
+};
+const NIGHT_ORDER = ["huaihua","kunming","dali","lijiang","shangrila","leshan"];
+
+/* ================================================================
+   状态
+================================================================ */
+const RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const state = {
+  plan:"p2", city:"kunming", q:"", cityFilter:"all",
+  holidayOnly:false, transferOnly:false, compact:false,
+  expanded:new Set(), allOpen:false
+};
+try{ const s = localStorage.getItem("ynloop-plan"); if(s==="p1"||s==="p2") state.plan=s; }catch(e){}
+const $ = s=>document.querySelector(s);
+const $$ = s=>Array.from(document.querySelectorAll(s));
+const days = ()=>PLANS[state.plan].days;
+const isHoliday = d=>d.d>=14 && d.d<=22;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ================================================================
+   Toast
+================================================================ */
+let toastTimer=null;
+function toast(msg){
+  const t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2400);
+}
+
+/* ================================================================
+   Hero：路线串珠 + 倒计时
+================================================================ */
+function renderChain(){
+  const seq=[]; const ds=days();
+  ds.forEach(d=>{
+    if(d.stay==="home") return;
+    const last=seq[seq.length-1];
+    if(last && last.key===d.stay){ last.n++; }
+    else seq.push({key:d.stay,n:1,fest:false});
+    if(d.tags.includes("festival") && seq.length) seq[seq.length-1].fest=true;
+  });
+  let html='<span class="rc-stop" style="border-color:rgba(244,63,46,.5)">长沙<small>1.23 出发</small></span>';
+  seq.forEach(s=>{
+    const c=CITIES[s.key];
+    html+='<span class="rc-arrow">→</span><span class="rc-stop'+(s.fest?" fest":"")+'">'+c.name.split(" /")[0]+
+      "<small>"+s.n+" 晚"+(s.fest?" · 🧧跨年":"")+"</small></span>";
+  });
+  html+='<span class="rc-arrow">→</span><span class="rc-stop" style="border-color:rgba(244,63,46,.5)">长沙 🏠<small>2.20 元宵到家</small></span>';
+  $("#routeChain").innerHTML=html;
+}
+const DEPART=new Date("2027-01-23T14:00:00+08:00").getTime();
+const RETURN=new Date("2027-02-20T23:59:00+08:00").getTime();
+function tickCountdown(){
+  const now=Date.now(), box=$("#countdown");
+  if(now<DEPART){
+    let s=Math.floor((DEPART-now)/1000);
+    const dd=Math.floor(s/86400); s%=86400;
+    const hh=Math.floor(s/3600); s%=3600;
+    const mm=Math.floor(s/60); const ss=s%60;
+    box.innerHTML='<span class="cd-label">距 1.23 下午出发还有</span><div class="cd-cells">'+
+      [["天",dd],["时",hh],["分",mm],["秒",ss]].map(x=>'<div class="cd-cell"><b>'+String(x[1]).padStart(2,"0")+"</b><span>"+x[0]+"</span></div>").join("")+"</div>";
+  }else if(now<RETURN){
+    const n=Math.floor((now-DEPART)/86400000)+1;
+    box.innerHTML='<span class="cd-label">旅程进行中</span><span class="cd-alt">🚗 第 '+clamp(n,1,29)+" 天 · 一路平安</span>";
+  }else{
+    box.innerHTML='<span class="cd-label">2027 春节之旅</span><span class="cd-alt">🏠 已平安归来 · 元宵团圆</span>';
+  }
+}
+
+/* ================================================================
+   住宿分布
+================================================================ */
+function renderNights(){
+  const count={}; days().forEach(d=>{ if(d.stay!=="home") count[d.stay]=(count[d.stay]||0)+1; });
+  $("#nightsBar").innerHTML=NIGHT_ORDER.filter(k=>count[k]).map(k=>
+    '<div class="nb-seg" style="flex-grow:'+count[k]+';background:'+CITIES[k].color+'" title="'+CITIES[k].name+" "+count[k]+' 晚"></div>').join("");
+  $("#nightsLegend").innerHTML=NIGHT_ORDER.filter(k=>count[k]).map(k=>
+    '<span class="nl-item"><span class="nl-dot" style="background:'+CITIES[k].color+'"></span>'+CITIES[k].name.split(" /")[0]+" <b>"+count[k]+" 晚</b></span>").join("");
+  $("#nightsPlanLabel").textContent=PLANS[state.plan].emoji+" "+PLANS[state.plan].name;
+}
+
+/* ================================================================
+   示意地图
+================================================================ */
+const PX=lng=>(lng-98.8)/15*1000, PY=lat=>(30.4-lat)/6.4*600;
+const POS={}; Object.keys(CITIES).forEach(k=>{ if(CITIES[k].lng) POS[k]=[PX(CITIES[k].lng),PY(CITIES[k].lat)]; });
+const LABEL_POS={
+  changsha:{dx:-20,dy:4,anchor:"end"},huaihua:{dx:0,dy:-24,anchor:"middle"},
+  kunming:{dx:20,dy:2,anchor:"start"},dali:{dx:16,dy:26,anchor:"start"},
+  lijiang:{dx:18,dy:-12,anchor:"start"},shangrila:{dx:18,dy:-14,anchor:"start"},
+  leshan:{dx:18,dy:2,anchor:"start"}
+};
+function legsFor(plan){
+  const L=(a,b,bow)=>({a,b,bow});
+  const out=[L("changsha","huaihua",-26),L("huaihua","kunming",-30),L("kunming","dali",22),L("dali","lijiang",-18),L("lijiang","shangrila",-16)];
+  const back=plan==="p1"
+    ?[L("shangrila","kunming",-72),L("kunming","leshan",26),L("leshan","changsha",32)]
+    :[L("shangrila","dali",50),L("dali","kunming",30),L("kunming","leshan",26),L("leshan","changsha",32)];
+  return {out,back};
+}
+function segD(l){
+  const a=POS[l.a],b=POS[l.b];
+  const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;
+  const cx=mx+(-dy/len)*l.bow, cy=my+(dx/len)*l.bow;
+  return "Q "+cx.toFixed(1)+" "+cy.toFixed(1)+" "+b[0].toFixed(1)+" "+b[1].toFixed(1);
+}
+function pathD(legs,first){ return "M "+POS[first][0]+" "+POS[first][1]+" "+legs.map(segD).join(" "); }
+let dotPath=null,dotLen=0,dotT=0,mapVisible=false;
+
+function renderMap(){
+  const {out,back}=legsFor(state.plan);
+  const outD=pathD(out,"changsha"), backD=pathD(back,"shangrila");
+  const fullD=outD+" "+back.map(segD).join(" ");
+  const count={}; days().forEach(d=>{ if(d.stay!=="home") count[d.stay]=(count[d.stay]||0)+1; });
+  const fest=PLANS[state.plan].festStay;
+  let grid="";
+  for(let x=125;x<1000;x+=125) grid+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="600" stroke="rgba(148,163,184,.05)"/>';
+  for(let y=100;y<600;y+=100) grid+='<line x1="0" y1="'+y+'" x2="1000" y2="'+y+'" stroke="rgba(148,163,184,.05)"/>';
+  const terrain=
+    '<path d="M18 310 L58 218 L88 268 L128 186 L168 256 L208 166 L248 246 L288 196 L318 266" fill="none" stroke="rgba(191,212,255,.28)" stroke-width="2.5" stroke-linejoin="round"/>'+
+    '<path d="M116 206 L128 186 L141 208 M196 186 L208 166 L221 188 M46 238 L58 218 L71 240" fill="none" stroke="rgba(234,241,255,.6)" stroke-width="2.5" stroke-linecap="round"/>'+
+    '<text x="150" y="150" font-size="13" fill="rgba(159,176,204,.55)" letter-spacing="4">横断山脉 · 雪岭</text>'+
+    '<ellipse cx="134" cy="452" rx="9" ry="25" transform="rotate(-16 134 452)" fill="rgba(56,189,248,.25)" stroke="rgba(56,189,248,.5)"/>'+
+    '<text x="148" y="470" font-size="11" fill="rgba(56,189,248,.7)">洱海</text>'+
+    '<ellipse cx="250" cy="545" rx="21" ry="11" fill="rgba(45,212,191,.2)" stroke="rgba(45,212,191,.45)"/>'+
+    '<text x="276" y="550" font-size="11" fill="rgba(45,212,191,.7)">滇池</text>'+
+    '<path d="M40 150 C 120 120, 200 150, 260 118 S 360 96, 400 118" fill="none" stroke="rgba(99,102,241,.3)" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>'+
+    '<text x="330" y="150" font-size="12" fill="rgba(159,176,204,.45)" letter-spacing="3">四川</text>'+
+    '<text x="180" y="575" font-size="12" fill="rgba(159,176,204,.45)" letter-spacing="3">云南</text>'+
+    '<text x="590" y="430" font-size="12" fill="rgba(159,176,204,.45)" letter-spacing="3">贵州</text>'+
+    '<text x="880" y="300" font-size="12" fill="rgba(159,176,204,.45)" letter-spacing="3">湖南</text>'+
+    '<g transform="translate(935,58)"><circle r="20" fill="none" stroke="rgba(245,185,66,.4)"/><path d="M0 -13 L5 6 L0 2 L-5 6 Z" fill="#F5B942"/><text y="34" text-anchor="middle" font-size="11" fill="rgba(245,185,66,.7)">N</text></g>'+
+    '<circle cx="540" cy="392" r="5" fill="none" stroke="rgba(148,163,184,.6)" stroke-width="1.5"/>'+
+    '<text x="540" y="412" text-anchor="middle" font-size="11" fill="rgba(159,176,204,.6)">贵定（备选）</text>'+
+    '<text x="16" y="588" font-size="11" fill="rgba(107,124,156,.8)">示意地图 · 站点可点选 · 非导航底图</text>';
+  let nodes="";
+  Object.keys(POS).forEach(k=>{
+    const c=CITIES[k],p=POS[k],lp=LABEL_POS[k];
+    const n=count[k]||0;
+    const sub=k==="changsha"?"起点 · 终点":(n+" 晚 · "+c.alt+"m");
+    const isFest=k===fest;
+    nodes+='<g class="cnode'+(state.city===k?" sel":"")+'" data-city="'+k+'" tabindex="0" role="button" aria-label="'+c.name+'，'+sub+'">'+
+      '<circle class="halo" cx="'+p[0]+'" cy="'+p[1]+'" r="24" fill="'+c.color+'" opacity=".16"/>'+
+      '<circle class="pulse" cx="'+p[0]+'" cy="'+p[1]+'" r="14" fill="none" stroke="'+c.color+'" stroke-width="2"/>'+
+      '<circle class="core" cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="'+c.color+'" stroke="#0B1220" stroke-width="3"/>'+
+      '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="26" fill="transparent"/>'+
+      '<text x="'+(p[0]+lp.dx)+'" y="'+(p[1]+lp.dy)+'" text-anchor="'+lp.anchor+'" font-size="20" font-weight="700" fill="#EAF1FF">'+c.name.split(" /")[0]+(isFest?" 🧧":"")+"</text>"+
+      '<text x="'+(p[0]+lp.dx)+'" y="'+(p[1]+lp.dy+17)+'" text-anchor="'+lp.anchor+'" font-size="12.5" fill="'+c.color+'">'+sub+"</text></g>";
+  });
+  $("#mapSvg").innerHTML=
+    '<defs><linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">'+
+    '<stop offset="0" stop-color="#F43F2E"/><stop offset=".45" stop-color="#38BDF8"/><stop offset="1" stop-color="#F5B942"/></linearGradient>'+
+    '<filter id="dotGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+
+    grid+terrain+
+    '<path id="dotPath" d="'+fullD+'" fill="none" stroke="none"/>'+
+    '<path class="route-back" d="'+backD+'" fill="none" stroke="#F5B942" stroke-width="2.5" stroke-dasharray="8 8" opacity=".65" stroke-linecap="round"/>'+
+    '<path class="route-out" id="routeOut" d="'+outD+'" fill="none" stroke="url(#routeGrad)" stroke-width="3.5" stroke-linecap="round"/>'+
+    '<path class="route-flow" d="'+outD+'" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4" stroke-linecap="round"/>'+
+    nodes+
+    '<circle id="routeDot" r="6.5" fill="#FFCE6B" filter="url(#dotGlow)"/>';
+  dotPath=$("#dotPath"); dotLen=dotPath.getTotalLength(); dotT=0;
+  const outEl=$("#routeOut");
+  if(!RM){
+    const len=outEl.getTotalLength();
+    outEl.style.strokeDasharray=len; outEl.style.strokeDashoffset=len;
+    outEl.getBoundingClientRect();
+    outEl.style.transition="stroke-dashoffset 1.4s cubic-bezier(.5,0,.2,1)";
+    outEl.style.strokeDashoffset="0";
+    setTimeout(()=>{ outEl.style.strokeDasharray="none"; outEl.style.transition="none"; },1500);
+  }
+}
+function selectCity(k){
+  state.city=k;
+  $$("#mapSvg .cnode").forEach(g=>g.classList.toggle("sel",g.dataset.city===k));
+  renderCityDetail();
+}
+function cityRuns(k){
+  const runs=[]; let cur=null;
+  days().forEach(d=>{
+    if(d.stay===k){ if(cur&&cur.e===d.d-1) cur.e=d.d; else {cur={s:d.d,e:d.d};runs.push(cur);} }
+    else cur=null;
+  });
+  return runs;
+}
+function renderCityDetail(){
+  const k=state.city,c=CITIES[k],runs=cityRuns(k);
+  const total=runs.reduce((s,r)=>s+(r.e-r.s+1),0);
+  const box=$("#cityDetail");
+  let runsHtml=runs.length
+    ? runs.map((r,i)=>'<div class="cd-run"><span>'+(runs.length>1?(i===0?"前段":"返程"):"住宿")+' · 第 '+r.s+(r.e>r.s?"–"+r.e:"")+' 天</span><b>'+(r.e-r.s+1)+" 晚</b></div>").join("")
+    : '<div class="cd-run"><span>起终点 · 不住宿</span><b>D1 出发 / D29 到家</b></div>';
+  box.innerHTML=
+    '<div class="cd-top"><span class="cd-color" style="background:'+c.color+'"></span><div><h3>'+c.name+'</h3><span class="cd-vibe">'+c.vibe+"</span></div></div>"+
+    '<div class="cd-chips"><span class="chip cyan">⛰ 海拔 '+c.alt+'m</span>'+(total?'<span class="chip gold">🛏 共 '+total+" 晚</span>":"")+(k===PLANS[state.plan].festStay?'<span class="chip red">🧧 本方案跨年地</span>':"")+"</div>"+
+    '<div class="cd-sec"><h4>住宿安排</h4><div class="cd-runs">'+runsHtml+"</div></div>"+
+    (c.hl?'<div class="cd-sec"><h4>亮点</h4><div class="cd-hl">'+c.hl.map(h=>"<span>"+h+"</span>").join("")+"</div></div>":"")+
+    '<div class="cd-sec"><h4>🐱 猫咪提示</h4><p class="cd-cat">'+c.cat+"</p></div>"+
+    '<div class="cd-actions">'+
+    (runs.length?'<button class="btn-sm warm" data-goto-city="'+k+'">🗓 查看该城市逐日行程 →</button>':"")+
+    (c.lng?'<a class="btn-sm" target="_blank" rel="noopener" href="https://uri.amap.com/marker?position='+c.lng+","+c.lat+"&name="+encodeURIComponent(c.name.split(" /")[0])+'&coordinate=gaode&callnative=0">🧭 高德打开 ↗</a>':"")+
+    "</div>";
+}
+
+/* ================================================================
+   海拔剖面图
+================================================================ */
+const CH={W:960,H:330,padL:48,padR:14,padT:30,padB:42,max:4800};
+const chX=d=>CH.padL+(d-1)/28*(CH.W-CH.padL-CH.padR);
+const chY=v=>CH.padT+(1-v/CH.max)*(CH.H-CH.padT-CH.padB);
+let chartDay=0;
+function renderChart(){
+  const ds=days(), alts=ds.map(d=>CITIES[d.stay].alt);
+  const step=(CH.W-CH.padL-CH.padR)/28;
+  let line="M "+chX(1)+" "+chY(alts[0]);
+  for(let d=2;d<=29;d++) line+=" H "+chX(d)+" V "+chY(alts[d-1]);
+  const area=line+" V "+chY(0)+" H "+chX(1)+" Z";
+  let zones=
+    '<rect x="'+CH.padL+'" y="'+chY(CH.max)+'" width="'+(CH.W-CH.padL-CH.padR)+'" height="'+(chY(3000)-chY(CH.max))+'" fill="rgba(251,113,133,.06)"/>'+
+    '<rect x="'+CH.padL+'" y="'+chY(3000)+'" width="'+(CH.W-CH.padL-CH.padR)+'" height="'+(chY(2500)-chY(3000))+'" fill="rgba(251,191,36,.06)"/>'+
+    '<rect x="'+CH.padL+'" y="'+chY(2500)+'" width="'+(CH.W-CH.padL-CH.padR)+'" height="'+(chY(0)-chY(2500))+'" fill="rgba(52,211,153,.05)"/>'+
+    '<line x1="'+CH.padL+'" y1="'+chY(3000)+'" x2="'+(CH.W-CH.padR)+'" y2="'+chY(3000)+'" stroke="rgba(251,113,133,.4)" stroke-dasharray="4 5"/>'+
+    '<line x1="'+CH.padL+'" y1="'+chY(2500)+'" x2="'+(CH.W-CH.padR)+'" y2="'+chY(2500)+'" stroke="rgba(251,191,36,.4)" stroke-dasharray="4 5"/>'+
+    '<text x="'+(CH.W-CH.padR-4)+'" y="'+(chY(3000)-6)+'" text-anchor="end" font-size="11.5" fill="#FB7185">3000m 谨慎线</text>'+
+    '<text x="'+(CH.W-CH.padR-4)+'" y="'+(chY(2500)-6)+'" text-anchor="end" font-size="11.5" fill="#FBBF24">2500m 观察线</text>'+
+    '<text x="'+(CH.padL+6)+'" y="'+(chY(2500)+16)+'" font-size="11.5" fill="#34D399">2500m 以下 · 舒适区</text>';
+  let yTicks="";
+  [0,1000,2000,3000,4000].forEach(v=>{
+    yTicks+='<text x="'+(CH.padL-8)+'" y="'+(chY(v)+4)+'" text-anchor="end" font-size="11" fill="#6B7C9C">'+v+"</text>"+
+      '<line x1="'+CH.padL+'" y1="'+chY(v)+'" x2="'+(CH.W-CH.padR)+'" y2="'+chY(v)+'" stroke="rgba(148,163,184,.08)"/>';
+  });
+  const bandX1=chX(14)-step/2, bandX2=chX(22)+step/2;
+  const band='<rect x="'+bandX1+'" y="'+CH.padT+'" width="'+(bandX2-bandX1)+'" height="'+(CH.H-CH.padT-CH.padB)+'" fill="rgba(244,63,46,.08)"/>'+
+    '<text x="'+((bandX1+bandX2)/2)+'" y="'+(CH.padT+14)+'" text-anchor="middle" font-size="12" fill="#FF6B52">🏮 春节假期 · 高速免费</text>';
+  let xLabels="";
+  [[1,"1.23"],[5,"1.27"],[10,"2.1"],[14,"2.5 除夕"],[15,"2.6 初一"],[20,"2.11"],[25,"2.16"],[29,"2.20"]].forEach(t=>{
+    const fest=t[0]===14||t[0]===15;
+    xLabels+='<text x="'+chX(t[0])+'" y="'+(CH.H-24)+'" text-anchor="middle" font-size="11.5" font-weight="'+(fest?700:400)+'" fill="'+(fest?"#FF6B52":"#9FB0CC")+'">D'+t[0]+"</text>"+
+      '<text x="'+chX(t[0])+'" y="'+(CH.H-9)+'" text-anchor="middle" font-size="10" fill="'+(fest?"#FF6B52":"#6B7C9C")+'">'+t[1]+"</text>";
+  });
+  let peaks="";
+  ds.forEach(d=>{
+    if(!d.peak) return;
+    const x=chX(d.d),yTop=chY(d.peak),yBase=chY(CITIES[d.stay].alt);
+    const name=d.peak===4506?"玉龙雪山":"普达措";
+    peaks+='<line x1="'+x+'" y1="'+yBase+'" x2="'+x+'" y2="'+yTop+'" stroke="#C084FC" stroke-width="1.6" stroke-dasharray="3 4"/>'+
+      '<text x="'+x+'" y="'+(yTop-8)+'" text-anchor="middle" font-size="11.5" fill="#C084FC">⛰ '+d.peak+"m "+name+"</text>";
+  });
+  let festMarks="";
+  [14,15].forEach(d=>{
+    festMarks+='<text x="'+chX(d)+'" y="'+(chY(alts[d-1])-10)+'" text-anchor="middle" font-size="14">🧧</text>';
+  });
+  $("#chartSvg").innerHTML=
+    '<defs><linearGradient id="altFill" x1="0" y1="0" x2="0" y2="1">'+
+    '<stop offset="0" stop-color="#F43F2E" stop-opacity=".5"/><stop offset=".38" stop-color="#F5B942" stop-opacity=".4"/>'+
+    '<stop offset=".62" stop-color="#22D3EE" stop-opacity=".32"/><stop offset="1" stop-color="#34D399" stop-opacity=".22"/></linearGradient>'+
+    '<linearGradient id="altStroke" x1="0" y1="0" x2="0" y2="1">'+
+    '<stop offset="0" stop-color="#FF6B52"/><stop offset=".4" stop-color="#F5B942"/><stop offset=".65" stop-color="#22D3EE"/><stop offset="1" stop-color="#34D399"/></linearGradient></defs>'+
+    zones+band+yTicks+
+    '<path d="'+area+'" fill="url(#altFill)"/>'+
+    '<path d="'+line+'" fill="none" stroke="url(#altStroke)" stroke-width="2.6" stroke-linejoin="round"/>'+
+    peaks+festMarks+xLabels+
+    '<line id="chGuide" x1="0" y1="'+CH.padT+'" x2="0" y2="'+(CH.H-CH.padB)+'" stroke="rgba(245,185,66,.7)" stroke-width="1.2" visibility="hidden"/>'+
+    '<circle id="chDot" r="5.5" fill="#FFCE6B" stroke="#0B1220" stroke-width="2.5" visibility="hidden"/>'+
+    '<rect id="chHit" x="'+CH.padL+'" y="0" width="'+(CH.W-CH.padL-CH.padR)+'" height="'+CH.H+'" fill="transparent" style="cursor:pointer"/>';
+  const svg=$("#chartSvg"),hit=$("#chHit"),tip=$("#chartTip"),inner=$("#chartInner");
+  const guide=$("#chGuide"),dot=$("#chDot");
+  let downX=0,downY=0;
+  function show(e){
+    const r=svg.getBoundingClientRect();
+    const sx=(e.clientX-r.left)/r.width*CH.W;
+    const d=clamp(Math.round((sx-CH.padL)/step)+1,1,29);
+    chartDay=d;
+    const day=ds[d-1],alt=alts[d-1],x=chX(d),y=chY(alt);
+    guide.setAttribute("x1",x);guide.setAttribute("x2",x);guide.setAttribute("visibility","visible");
+    dot.setAttribute("cx",x);dot.setAttribute("cy",y);dot.setAttribute("visibility","visible");
+    const lun=LUNAR[day.date]?' <span style="color:#FF6B52">'+LUNAR[day.date]+"</span>":"";
+    tip.innerHTML="<b>D"+day.d+" · "+day.date+" "+day.week+"</b>"+lun+
+      '<br><span class="ct-city">📍 '+CITIES[day.stay].name+" · "+alt+"m</span>"+
+      '<span class="ct-title">'+day.title.replace(/<[^>]+>/g,"")+"</span>"+
+      '<span class="ct-title" style="color:#F5B942">点按跳转当日行程 →</span>';
+    tip.classList.add("show");
+    const scale=inner.clientWidth/CH.W;
+    const tw=tip.offsetWidth,th=tip.offsetHeight;
+    let left=clamp(x*scale-tw/2,6,inner.clientWidth-tw-6);
+    let top=y*scale-th-14; if(top<2) top=y*scale+18;
+    tip.style.left=left+"px"; tip.style.top=top+"px";
+  }
+  function hide(){ tip.classList.remove("show"); guide.setAttribute("visibility","hidden"); dot.setAttribute("visibility","hidden"); }
+  hit.addEventListener("pointermove",show);
+  hit.addEventListener("pointerdown",e=>{downX=e.clientX;downY=e.clientY;show(e);});
+  hit.addEventListener("pointerup",e=>{
+    if(Math.hypot(e.clientX-downX,e.clientY-downY)<8 && chartDay){ hide(); jumpToDay(chartDay); }
+  });
+  hit.addEventListener("pointerleave",hide);
+  $("#chartHint").style.display=window.innerWidth<=720?"block":"none";
+}
+function renderCatStrip(){
+  const p=PLANS[state.plan];
+  const steps=state.plan==="p1"
+    ?[["昆明 1890","var(--teal)"],["大理 2000","var(--cyan)"],["丽江 2400","var(--purple)"],["香格里拉 3300","var(--gold)"]]
+    :[["昆明 1890","var(--teal)"],["大理 2000×1晚","var(--cyan)"],["丽江 2400","var(--purple)"],["香格里拉 3300×除夕","var(--red-t)"]];
+  $("#catStrip").innerHTML='<span class="cs-label">🐱 阶梯适应</span><div class="cs-steps">'+
+    steps.map((s,i)=>(i?'<span class="cs-arrow">→</span>':"")+'<span class="cs-step" style="color:'+s[1]+";border-color:"+s[1]+';background:rgba(255,255,255,.03)">'+s[0]+"</span>").join("")+
+    '</div><p class="cs-note" style="color:'+p.catTone+'">'+p.catNote+"</p>";
+}
+
+/* ================================================================
+   逐日行程
+================================================================ */
+const CITY_FILTERS=[["all","全部"],["kunming","昆明"],["dali","大理"],["lijiang","丽江"],["shangrila","香格里拉"],["leshan","乐山"],["other","中转 / 回家"]];
+function renderCityChips(){
+  $("#cityChips").innerHTML=CITY_FILTERS.map(f=>
+    '<button class="tb-chip" data-cf="'+f[0]+'" aria-pressed="'+(state.cityFilter===f[0])+'">'+f[1]+"</button>").join("");
+}
+function filteredDays(){
+  const q=state.q.trim().toLowerCase();
+  return days().filter(d=>{
+    if(state.holidayOnly && !isHoliday(d)) return false;
+    if(state.transferOnly && !d.tags.includes("transfer")) return false;
+    if(state.cityFilter!=="all"){
+      if(state.cityFilter==="other"){ if(!["huaihua","home"].includes(d.stay)) return false; }
+      else if(d.stay!==state.cityFilter) return false;
+    }
+    if(q){
+      const hay=(d.title+" "+d.tip+" "+CITIES[d.stay].name+" "+d.date+" "+(LUNAR[d.date]||"")).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+function dayCardHtml(d){
+  const c=CITIES[d.stay];
+  const lun=LUNAR[d.date];
+  const lunHtml=lun?'<em class="lunar">'+(d.date==="2.5"||d.date==="2.6"?"🧧 ":"")+lun+"</em>":"";
+  let meta='<span class="dm"><span class="cdot" style="background:'+c.color+'"></span>📍 '+c.name+" · "+c.alt+"m</span>";
+  if(d.km) meta+='<span class="dm">🛣 '+d.km+"</span>";
+  if(d.peak) meta+='<span class="dm plateau">⛰ 白天最高 '+d.peak+"m</span>";
+  d.tags.forEach(t=>{ const m=TAG_META[t]; if(m) meta+='<span class="dm '+m.cls+'">'+m.i+" "+m.t+"</span>"; });
+  const open=state.expanded.has(d.d);
+  return '<article class="day-card'+(isHoliday(d)?" holiday":"")+(d.tags.includes("festival")?" festival":"")+(open?" open":"")+'" id="day-'+d.d+'" data-day="'+d.d+'">'+
+    '<button class="day-head" aria-expanded="'+open+'">'+
+    '<span class="day-num"><b>D'+d.d+"</b><small>"+d.date+" "+d.week+"</small>"+lunHtml+"</span>"+
+    '<span class="day-main"><h4>'+d.title+'</h4><span class="day-meta">'+meta+"</span></span>"+
+    '<span class="chev" aria-hidden="true">⌄</span></button>'+
+    '<div class="day-detail"><div class="dd-inner"><p class="dd-tip"><b>💡 当日贴士</b> · '+d.tip+"</p></div></div></article>";
+}
+function renderTimeline(){
+  const list=filteredDays(), box=$("#dayList");
+  $("#dayCount").textContent=list.length+" / 29 天";
+  const active=state.q||state.cityFilter!=="all"||state.holidayOnly||state.transferOnly;
+  $("#btnClear").classList.toggle("show",!!active);
+  if(!list.length){
+    box.innerHTML='<div class="empty panel"><b>🔍 没有匹配的行程日</b><button class="btn-sm warm" id="emptyClear">✕ 清除全部筛选</button></div>';
+    const b=$("#emptyClear"); if(b) b.addEventListener("click",clearFilters);
+    return;
+  }
+  let html="",prevStay=null;
+  list.forEach(d=>{
+    if(d.stay!==prevStay){
+      const c=CITIES[d.stay];
+      const run=list.filter(x=>x.stay===d.stay);
+      const s=run[0].d,e=run[run.length-1].d;
+      html+='<div class="seg-div"><span class="seg-dot" style="background:'+c.color+";color:"+c.color+'"></span><h3>'+c.name+
+        '</h3><span>第 '+s+(e>s?"–"+e:"")+" 天 · "+(d.stay==="home"?"傍晚到家 🏠":run.length+" 晚 · "+c.alt+"m")+"</span></div>";
+      prevStay=d.stay;
+    }
+    html+=dayCardHtml(d);
+  });
+  box.innerHTML=html;
+}
+function clearFilters(){
+  state.q="";state.cityFilter="all";state.holidayOnly=false;state.transferOnly=false;
+  $("#searchInput").value="";
+  $("#tgHoliday").setAttribute("aria-pressed","false");
+  $("#tgTransfer").setAttribute("aria-pressed","false");
+  renderCityChips();renderTimeline();
+}
+function jumpToDay(d){
+  if(!filteredDays().some(x=>x.d===d)) clearFilters();
+  state.expanded.add(d);
+  const card=$("#day-"+d);
+  if(!card) return;
+  card.classList.add("open");
+  card.querySelector(".day-head").setAttribute("aria-expanded","true");
+  card.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});
+  card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+}
+
+/* ================================================================
+   导出行程单
+================================================================ */
+function exportPlan(){
+  const p=PLANS[state.plan];
+  let md="# 2027 春节 · 滇西北大环线 29 天行程单\n\n";
+  md+="**"+p.emoji+" "+p.name+"**\n\n";
+  md+="- 锚点：2027.1.23（周六）长沙出发 → 2027.2.20（周六·元宵）回到长沙\n";
+  md+="- 除夕 2.5（周五）· 初一 2.6（周六）= 第 14/15 天 · 总里程 ≈ 4900 km\n";
+  md+="- 春节假期 2.5–2.13（9 天）· 高速免费 2.5 0:00–2.13 24:00 · 返程 2.18–2.20 过路费约 900–1000 元\n";
+  md+="- 🐱 健康成猫全程同行 · 阶梯适应 1890→2000→2400→3300\n\n---\n\n";
+  p.days.forEach(d=>{
+    const lun=LUNAR[d.date]?"（"+LUNAR[d.date]+"）":"";
+    md+="## D"+d.d+" · "+d.date+" "+d.week+lun+"\n";
+    md+="- 行程："+d.title.replace(/<[^>]+>/g,"")+"\n";
+    md+="- 住宿："+CITIES[d.stay].name+"（"+CITIES[d.stay].alt+"m）"+(d.km?" · 里程 "+d.km:"")+"\n";
+    md+="- 贴士："+d.tip.replace(/<[^>]+>/g,"")+"\n\n";
+  });
+  md+="---\n\n## 共同铁律\n1. 春节档（2.5–2.13）住宿提前 2–3 周锁定，电话确认「可携宠 + 供暖」\n";
+  md+="2. 玉龙雪山大索道提前 7 天 0 点「丽江旅游集团」小程序抢票（"+p.ticket.replace("当前方案：","")+"）\n";
+  md+="3. 香格里拉段氧气瓶人和猫都备（丽江有售），高原少饮酒、第一天排轻\n";
+  const blob=new Blob([md],{type:"text/markdown;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url; a.download="滇西北大环线-2027春节-"+(state.plan==="p1"?"方案一大理跨年":"方案二香格里拉跨年")+"-行程单.md";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  toast("⤓ 已导出「"+p.name+"」29 天行程单");
+}
+
+/* ================================================================
+   方案切换（全局同步）
+================================================================ */
+function syncPlanButtons(){
+  $$("[data-set-plan]").forEach(b=>{
+    const on=b.dataset.setPlan===state.plan;
+    b.setAttribute("aria-pressed",on);
+    if(b.classList.contains("cmp-btn")) b.textContent=on?"✓ 当前使用中":(b.dataset.setPlan==="p1"?"选择方案一 · 大理跨年":"选择方案二 · 香格里拉跨年");
+  });
+  $("#cmpCard1").classList.toggle("selected",state.plan==="p1");
+  $("#cmpCard2").classList.toggle("selected",state.plan==="p2");
+}
+function renderPlanTips(){
+  $("#ticketTip").textContent=PLANS[state.plan].ticket;
+  $("#nyeTip").innerHTML=PLANS[state.plan].nye;
+}
+function setPlan(p,withToast){
+  if(p!=="p1"&&p!=="p2") return;
+  const changed=state.plan!==p;
+  state.plan=p;
+  try{ localStorage.setItem("ynloop-plan",p); }catch(e){}
+  syncPlanButtons();renderChain();renderNights();renderMap();renderCityDetail();
+  renderChart();renderCatStrip();renderTimeline();renderPlanTips();
+  if(withToast&&changed) toast(PLANS[p].emoji+" 已切换 · "+PLANS[p].name);
+}
+
+/* ================================================================
+   事件绑定（一次性）
+================================================================ */
+document.addEventListener("click",e=>{
+  const pb=e.target.closest("[data-set-plan]");
+  if(pb){ setPlan(pb.dataset.setPlan,true); return; }
+  const gc=e.target.closest("[data-goto-city]");
+  if(gc){
+    state.cityFilter=gc.dataset.gotoCity; state.q=""; state.holidayOnly=false; state.transferOnly=false;
+    $("#searchInput").value="";
+    $("#tgHoliday").setAttribute("aria-pressed","false");
+    $("#tgTransfer").setAttribute("aria-pressed","false");
+    renderCityChips(); renderTimeline();
+    $("#itin-sec").scrollIntoView({behavior:RM?"auto":"smooth"});
+    toast("🗓 已筛选「"+CITIES[gc.dataset.gotoCity].name+"」的行程日");
+  }
+});
+$("#mapSvg").addEventListener("click",e=>{
+  const g=e.target.closest(".cnode"); if(g) selectCity(g.dataset.city);
+});
+$("#mapSvg").addEventListener("keydown",e=>{
+  if(e.key!=="Enter"&&e.key!==" ") return;
+  const g=e.target.closest(".cnode"); if(g){ e.preventDefault(); selectCity(g.dataset.city); }
+});
+$("#dayList").addEventListener("click",e=>{
+  const head=e.target.closest(".day-head"); if(!head) return;
+  const card=head.closest(".day-card"),d=+card.dataset.day;
+  const open=card.classList.toggle("open");
+  head.setAttribute("aria-expanded",open);
+  open?state.expanded.add(d):state.expanded.delete(d);
+});
+let searchTimer=null;
+$("#searchInput").addEventListener("input",e=>{
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{ state.q=e.target.value; renderTimeline(); },120);
+});
+$("#cityChips").addEventListener("click",e=>{
+  const c=e.target.closest("[data-cf]"); if(!c) return;
+  state.cityFilter=c.dataset.cf; renderCityChips(); renderTimeline();
+});
+$("#tgHoliday").addEventListener("click",function(){
+  state.holidayOnly=!state.holidayOnly; this.setAttribute("aria-pressed",state.holidayOnly); renderTimeline();
+});
+$("#tgTransfer").addEventListener("click",function(){
+  state.transferOnly=!state.transferOnly; this.setAttribute("aria-pressed",state.transferOnly); renderTimeline();
+});
+$("#tgDensity").addEventListener("click",function(){
+  state.compact=!state.compact; this.setAttribute("aria-pressed",state.compact);
+  $("#itin-sec").classList.toggle("compact",state.compact);
+  this.textContent=state.compact?"⇕ 舒适":"⇕ 紧凑";
+});
+$("#btnExpand").addEventListener("click",function(){
+  state.allOpen=!state.allOpen; this.setAttribute("aria-pressed",state.allOpen);
+  this.textContent=state.allOpen?"⌃ 全部收起":"⌄ 全部展开";
+  $$("#dayList .day-card").forEach(card=>{
+    const d=+card.dataset.day;
+    card.classList.toggle("open",state.allOpen);
+    card.querySelector(".day-head").setAttribute("aria-expanded",state.allOpen);
+    state.allOpen?state.expanded.add(d):state.expanded.delete(d);
+  });
+});
+$("#btnClear").addEventListener("click",clearFilters);
+$("#btnExport").addEventListener("click",exportPlan);
+$("#heroExport").addEventListener("click",exportPlan);
+$("#backtop").addEventListener("click",()=>window.scrollTo({top:0,behavior:RM?"auto":"smooth"}));
+
+/* 移动端抽屉 */
+const burger=$("#burger"),drawer=$("#drawer");
+function closeDrawer(){ drawer.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }
+burger.addEventListener("click",()=>{
+  const open=drawer.classList.toggle("open");
+  burger.setAttribute("aria-expanded",open);
+});
+drawer.addEventListener("click",e=>{ if(e.target.closest("a")) closeDrawer(); });
+document.addEventListener("click",e=>{
+  if(drawer.classList.contains("open")&&!e.target.closest("#drawer")&&!e.target.closest("#burger")) closeDrawer();
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeDrawer(); });
+
+/* ================================================================
+   滚动：进度 / 导航 / 视差 / 回顶
+================================================================ */
+const plxEls=$$("[data-plx]");
+let scrollTick=false;
+function onScroll(){
+  if(scrollTick) return; scrollTick=true;
+  requestAnimationFrame(()=>{
+    const y=window.scrollY;
+    const h=document.documentElement.scrollHeight-innerHeight;
+    $("#progress").style.width=(h>0?(y/h*100):0)+"%";
+    $("#nav").classList.toggle("scrolled",y>10);
+    $("#backtop").classList.toggle("show",y>600);
+    if(!RM && y<innerHeight*1.2){
+      plxEls.forEach(el=>{ el.style.transform="translateY("+(y*parseFloat(el.dataset.plx))+"px)"; });
+    }
+    scrollTick=false;
+  });
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+
+/* ================================================================
+   IntersectionObserver：入场 / 导航高亮 / 计数 / 可见性
+================================================================ */
+let heroVisible=true;
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+  }),{threshold:.12});
+  $$(".reveal").forEach(el=>io.observe(el));
+
+  const secIo=new IntersectionObserver(es=>es.forEach(en=>{
+    if(!en.isIntersecting) return;
+    const id=en.target.id;
+    $$(".nav-links a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"true":"false"));
+  }),{rootMargin:"-40% 0px -55% 0px"});
+  ["map-sec","alt-sec","itin-sec","cmp-sec","tips-sec"].forEach(id=>{const el=document.getElementById(id);if(el)secIo.observe(el);});
+
+  const cntIo=new IntersectionObserver(es=>es.forEach(en=>{
+    if(!en.isIntersecting) return;
+    const el=en.target,target=+el.dataset.count; cntIo.unobserve(el);
+    if(RM){ el.textContent=target.toLocaleString("en-US"); return; }
+    const t0=performance.now();
+    (function step(t){
+      const k=clamp((t-t0)/900,0,1),e=1-Math.pow(1-k,3);
+      el.textContent=Math.round(target*e).toLocaleString("en-US");
+      if(k<1) requestAnimationFrame(step);
+    })(t0);
+  }),{threshold:.5});
+  $$("[data-count]").forEach(el=>cntIo.observe(el));
+
+  new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;},{threshold:.02}).observe($(".hero"));
+  new IntersectionObserver(es=>{mapVisible=es[0].isIntersecting;},{threshold:.05}).observe($("#map-sec"));
+}else{
+  $$(".reveal").forEach(el=>el.classList.add("in"));
+  $$("[data-count]").forEach(el=>el.textContent=(+el.dataset.count).toLocaleString("en-US"));
+  mapVisible=true;
+}
+
+/* ================================================================
+   雪与灯火粒子 + 巡航光点（单 rAF 循环）
+================================================================ */
+const canvas=$("#snow"),ctx=canvas.getContext("2d");
+let flakes=[],W=0,H=0,DPR=1;
+function sizeCanvas(){
+  const r=$(".hero").getBoundingClientRect();
+  DPR=Math.min(window.devicePixelRatio||1,1.75);
+  W=r.width;H=r.height;
+  canvas.width=W*DPR;canvas.height=H*DPR;
+  canvas.style.width=W+"px";canvas.style.height=H+"px";
+  if(ctx) ctx.setTransform(DPR,0,0,DPR,0,0);
+  const n=W<720?42:80;
+  flakes=Array.from({length:n},()=>newFlake(true));
+}
+function newFlake(anyY){
+  const ember=Math.random()<.18;
+  return {x:Math.random()*W,y:anyY?Math.random()*H:(ember?H+6:-6),
+    r:ember?1+Math.random()*1.6:.8+Math.random()*1.9,
+    vy:ember?-(.25+Math.random()*.4):(.3+Math.random()*.7),
+    ph:Math.random()*Math.PI*2,ember,a:ember?.5+Math.random()*.4:.25+Math.random()*.45};
+}
+let lastT=performance.now();
+function loop(t){
+  const dt=Math.min((t-lastT)/16.7,3); lastT=t;
+  if(!document.hidden){
+    if(ctx && heroVisible && !RM){
+      ctx.clearRect(0,0,W,H);
+      flakes.forEach((f,i)=>{
+        f.ph+=.012*dt; f.y+=f.vy*dt; f.x+=Math.sin(f.ph)*.35*dt;
+        if(f.ember&&f.y<-8) flakes[i]=newFlake(false);
+        if(!f.ember&&f.y>H+8) flakes[i]=newFlake(false);
+        ctx.globalAlpha=f.a*(f.ember?clamp(f.y/H,0,1):1);
+        ctx.fillStyle=f.ember?"#F5B942":"#CFE4FF";
+        ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();
+      });
+      ctx.globalAlpha=1;
+    }
+    if(dotPath && mapVisible && !RM){
+      dotT=(dotT+dt*dotLen/1560)%dotLen;
+      const pt=dotPath.getPointAtLength(dotT);
+      const dot=$("#routeDot");
+      if(dot){ dot.setAttribute("cx",pt.x); dot.setAttribute("cy",pt.y); }
+    }
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ================================================================
+   Resize
+================================================================ */
+let rsTimer=null;
+window.addEventListener("resize",()=>{
+  clearTimeout(rsTimer);
+  rsTimer=setTimeout(()=>{
+    sizeCanvas();
+    $("#chartHint").style.display=window.innerWidth<=720?"block":"none";
+    if(window.innerWidth>900) closeDrawer();
+  },160);
+});
+
+/* ================================================================
+   初始化
+================================================================ */
+sizeCanvas();
+tickCountdown(); setInterval(tickCountdown,1000);
+renderCityChips();
+setPlan(state.plan,false);
+onScroll();
+if(!RM) requestAnimationFrame(loop);
+else{
+  const dot=$("#routeDot");
+  if(dot&&dotPath){ const pt=dotPath.getPointAtLength(dotLen*.32); dot.setAttribute("cx",pt.x); dot.setAttribute("cy",pt.y); }
+}
+</script>
+</body>
+</html>
